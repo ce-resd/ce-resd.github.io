@@ -1,137 +1,167 @@
 # Site da CE-RESD
 
-Site da Comissão Especial de Redes de Computadores e Sistemas Distribuídos (SBC). É **estático**: usa HTML, CSS e JavaScript, sem banco de dados nem processamento no servidor.
+Este repositório contém o site da Comissão Especial de Redes de Computadores e Sistemas Distribuídos da Sociedade Brasileira de Computação (CE-RESD/SBC).
 
-## 1. Estrutura
+O site é estático: usa HTML, CSS e JavaScript, sem banco de dados ou processamento no servidor.
+
+## Como os arquivos são organizados
+
+Os arquivos editáveis ficam em `src/`. O diretório `site/` contém o resultado publicado e não deve ser editado manualmente.
 
 ```text
-gerar.py              monta as páginas
-README.md             este guia
-.github/workflows/publish.yml   publicação automática no GitHub Pages
-src/                  ONDE VOCÊ EDITA
-  conteudo.json         menu, notícias, documentos, pessoas e fotos
-  modelo.html         cabeçalho e rodapé de todas as páginas
-  paginas/            texto de cada página
-site/                 O QUE É PUBLICADO
-  *.html              gerados (não edite)
-  arquivos/           seus PDFs
-  fotos/              fotos das pessoas
-  assets/
-    estilo.css        aparência
-    menu.js           funcionamento do menu
-    documentos.js     abre o documento escolhido no menu
-    vlibras.js        ativa o tradutor de Libras
-    logo-topo.png     logomarca do cabeçalho
-    logo-branca.png   logomarca do rodapé
-    logo-completa.png logomarca para download
-    icone.png         ícone da aba do navegador
-    fonts/            Montserrat
+gerar-paginas.py             gera os arquivos HTML de src/ em site/
+src/
+  conteudo.json              conteúdo de menu, notícias, documentos e pessoas
+  modelo.html                cabeçalho, menu e rodapé comuns às páginas
+  paginas/                   conteúdo específico de cada página
+site/
+  *.html                     páginas geradas pelo script
+  arquivos/                  documentos para download, como PDFs
+  fotos/                     fotos das pessoas
+  assets/                    CSS, JavaScript, fontes e imagens
+.github/workflows/publish.yml publica o diretório site/ no GitHub Pages
+README.md                    este guia
 ```
 
-## 2. Como atualizar
+O script combina `src/modelo.html`, `src/paginas/*.html` e `src/conteudo.json`. Os arquivos HTML gerados em `site/` são sobrescritos ou removidos automaticamente pela próxima execução do script.
 
-É preciso ter o **Python 3.7 ou mais recente** e um editor de texto, como o VS Code.
+## Pré-requisitos
 
-1. Edite o arquivo desejado.
-2. No terminal, dentro da pasta do projeto, rode `python3 gerar.py` (no Windows, `py gerar.py`).
-3. Abra `site/index.html` no navegador e confira.
-4. Publique o conteúdo de `site/`.
+Para gerar o site localmente, instale:
 
-Trocar um arquivo sem mudar o nome não exige o passo 2. Cadastrar uma foto ou um documento em `conteudo.json` exige.
+- Python 3.7 ou mais recente;
+- um editor de texto, como o VS Code;
+- um navegador para conferir o resultado.
 
-## 3. Tarefas comuns
+Não são necessárias bibliotecas Python externas.
 
-### Como editar o `conteudo.json`
+## Atualização rápida
 
-O arquivo tem estas partes:
+No terminal, a partir da raiz do projeto:
 
-| Chave | O que contém |
+```bash
+python3 gerar-paginas.py
+```
+
+No Windows, se o comando `python3` não estiver disponível:
+
+```powershell
+py gerar-paginas.py
+```
+
+Depois, abra `site/index.html` no navegador.
+
+Atualizações simples em HTML ou CSS podem ser vistas diretamente no navegador após serem abertas. Para alterar conteúdo proveniente de `src/conteudo.json` ou para criar ou excluir uma página, execute o gerador novamente.
+
+## Estrutura do `src/conteudo.json`
+
+| Chave | Conteúdo |
 |---|---|
-| `menu` | itens do menu: `pagina`, `rotulo` e, se houver, `subitens` |
-| `noticias` | a mais recente primeiro; a página inicial mostra três |
-| `documentos` | blocos da página Documentos e seus `arquivos` |
-| `gestao_atual` | `periodo`, `coordenacao`, `instituicao` e `comite` |
-| `gestoes_anteriores` | da mais recente para a mais antiga |
-| `homenageados` | `ano` e `pessoas`, cada uma com `nome` e `detalhe` |
-| `fotos` | nome da pessoa e o arquivo da foto |
+| `menu` | itens principais e subitens do menu |
+| `noticias` | notícias, com a mais recente primeiro |
+| `documentos` | blocos da página Documentos e seus arquivos |
+| `gestao_atual` | período, coordenação, instituição e comitê da gestão atual |
+| `gestoes_anteriores` | gestões anteriores, da mais recente para a mais antiga |
+| `homenageados` | ano e lista de pessoas homenageadas |
+| `fotos` | relação entre nomes de pessoas e arquivos de foto |
 
-Regras do formato JSON: textos entre aspas duplas; vírgula entre os itens, **mas não depois do último**; não há comentários. Aspas dentro de um texto levam barra: `\"assim\"` (ou use “aspas curvas”).
+O arquivo segue a sintaxe JSON:
+
+- use aspas duplas em nomes e textos;
+- não use comentários;
+- coloque vírgulas entre os itens, mas não depois do último item;
+- use `\"` para incluir aspas dentro de um texto.
+
+Se houver um erro de sintaxe ou uma data inválida, o script informa o problema no terminal.
 
 ### Adicionar uma notícia
 
-Cole no **início** da lista `noticias`, logo após o `[`:
+Insira o novo objeto no início da lista `noticias`, logo após o `[`.
 
 ```json
 {
   "data": "2027-01-15",
   "titulo": "Título da notícia",
-  "resumo": "Uma ou duas frases.",
+  "resumo": "Uma ou duas frases sobre a notícia.",
   "link": "https://endereco-da-noticia"
 },
 ```
 
-A data segue a ordem ano-mês-dia.
+A data deve usar o formato `AAAA-MM-DD`. A página inicial mostra automaticamente as três notícias mais recentes; a página Notícias mostra todas.
 
 ### Adicionar um documento
 
-1. Copie o PDF para `site/arquivos/`, com nome sem espaços nem acentos.
-2. Em `documentos`, preencha `arquivos` no item correspondente:
+1. Copie o PDF para `site/arquivos/`.
+2. Use um nome de arquivo curto, sem espaços ou acentos.
+3. Adicione o documento à lista `arquivos` do bloco correspondente em `src/conteudo.json`.
 
 ```json
 "arquivos": [
-  { "nome": "Ata de maio de 2026 (PDF)", "endereco": "arquivos/ata-2026-05.pdf" },
-  { "nome": "Ata de maio de 2025 (PDF)", "endereco": "arquivos/ata-2025-05.pdf" }
+  {
+    "nome": "Ata de maio de 2026 (PDF)",
+    "endereco": "arquivos/ata-2026-05.pdf"
+  },
+  {
+    "nome": "Ata de maio de 2025 (PDF)",
+    "endereco": "arquivos/ata-2025-05.pdf"
+  }
 ]
 ```
 
-Lista vazia (`[]`) mostra "Arquivo em breve".
+Uma lista vazia (`[]`) faz o documento aparecer com o selo “Arquivo em breve”.
 
 ### Atualizar o SBRC
 
-- `src/paginas/index.html`: bloco "Destaque" (nome, datas, cidade e link).
-- `src/paginas/sbrc.html`: nova linha `<tr>` no topo da tabela.
+- Em `src/paginas/index.html`, atualize o bloco “Destaque” para o destaque da edição atual.
+- Em `src/paginas/sbrc.html`, adicione uma nova linha `<tr>` no topo da tabela de edições anteriores.
+- Confirme os nomes, datas, cidade e endereço do evento antes da publicação.
 
 ### Atualizar a coordenação
 
-**Comitê da gestão atual:** preencha a lista `comite`:
+Para atualizar apenas o comitê da gestão atual, edite `comite` em `gestao_atual`:
 
 ```json
 "gestao_atual": {
   "periodo": "2025–2027",
   "coordenacao": "Everton Cavalcante",
   "instituicao": "UFRN",
-  "comite": ["Nome do primeiro membro", "Nome do segundo membro"]
-},
+  "comite": [
+    "Nome do primeiro membro",
+    "Nome do segundo membro"
+  ]
+}
 ```
 
-**Troca de gestão:**
+Ao encerrar uma gestão:
 
-1. Cole a gestão que está saindo no início de `gestoes_anteriores`:
-
-```json
-{
-  "periodo": "2025–2027",
-  "coordenacao": "Nome de quem coordenou",
-  "comite": ["Nome", "Nome"]
-},
-```
-
-2. Atualize `gestao_atual`.
-3. Atualize o nome e o e-mail em `src/paginas/contato.html`.
+1. coloque a gestão que terminou no início de `gestoes_anteriores`;
+2. atualize `gestao_atual` com a nova coordenação e o novo período;
+3. atualize o nome e o e-mail em `src/paginas/contato.html`;
+4. execute `python3 gerar-paginas.py`.
 
 ### Adicionar uma homenagem
 
-No início de `homenageados`:
+Insira uma nova entrada no início da lista `homenageados`:
 
 ```json
-{ "ano": "2027", "pessoas": [{ "nome": "Nome da pessoa", "detalhe": "Instituição" }] },
+{
+  "ano": "2027",
+  "pessoas": [
+    {
+      "nome": "Nome da pessoa",
+      "detalhe": "Instituição"
+    }
+  ]
+}
 ```
+
+Use `detalhe` vazio (`""`) quando não houver instituição ou outra informação adicional.
 
 ### Adicionar uma foto
 
-1. Recorte a imagem em formato quadrado (cerca de 400 x 400 px).
-2. Salve em `site/fotos/`, com nome sem espaços nem acentos.
-3. Preencha `fotos`, sem vírgula após a última linha:
+1. Recorte a imagem em formato quadrado, aproximadamente 400 × 400 pixels.
+2. Salve-a em `site/fotos/` com nome sem espaços ou acentos.
+3. Acrescente a relação em `fotos`.
 
 ```json
 "fotos": {
@@ -139,103 +169,137 @@ No início de `homenageados`:
 }
 ```
 
-O nome deve ser idêntico ao das listas. Use apenas fotos autorizadas pela pessoa (ou pela família, em homenagem póstuma).
+O nome da chave deve ser idêntico ao nome usado nas listas de coordenação, comitê ou homenageados. Use somente fotos autorizadas pela pessoa ou pelos responsáveis legais.
 
-### Criar uma página
+O script verifica se o arquivo existe em `site/fotos/`. Quando não encontra uma foto cadastrada, usa automaticamente as iniciais do nome.
+
+## Criar uma página
 
 1. Crie `src/paginas/nova.html`:
 
 ```html
 <!--
   titulo: Nova página
-  descricao: Frase curta sobre a página.
+  descricao: Frase curta sobre o conteúdo da página.
 -->
 <div class="faixa">
   <div class="container">
     <h1>Nova página</h1>
-    <p>Subtítulo.</p>
+    <p>Subtítulo da página.</p>
   </div>
 </div>
 
 <section>
   <div class="container">
-    <p>Conteúdo.</p>
+    <p>Conteúdo da página.</p>
   </div>
 </section>
 ```
 
-2. Em `menu`, acrescente `{ "pagina": "nova.html", "rotulo": "Nova página" }`, com vírgula entre os itens.
+O cabeçalho entre `<!--` e `-->` é obrigatório e deve conter `titulo` e `descricao`.
 
-Ao excluir uma página, apague-a em `src/paginas/`, em `site/` e no menu.
+2. Acrescente a nova página ao menu em `src/conteudo.json`:
 
-## 4. Cuidados
+```json
+{
+  "pagina": "nova.html",
+  "rotulo": "Nova página"
+}
+```
 
-- Nas páginas de `src/`, o símbolo `$` é reservado. Para exibi-lo, escreva `$$`.
-- Não apague marcadores como `$documentos` ou `$menu`: é neles que o conteúdo é inserido.
-- Se o `conteudo.json` tiver erro de digitação, o comando informa a linha.
-- Guarde uma cópia do projeto antes de mudanças grandes.
+3. Execute o gerador.
 
-## 5. Identidade visual
+Para excluir uma página:
+
+1. remova o arquivo em `src/paginas/`;
+2. remova a entrada correspondente no menu;
+3. execute `python3 gerar-paginas.py`.
+
+O script remove automaticamente a página antiga correspondente de `site/`.
+
+## Marcadores disponíveis nas páginas
+
+Os arquivos em `src/paginas/` podem usar marcadores substituídos pelo gerador:
+
+| Marcador | Conteúdo inserido |
+|---|---|
+| `$ultimas_noticias` | três notícias mais recentes |
+| `$todas_noticias` | todas as notícias |
+| `$documentos` | documentos configurados em `conteudo.json` |
+| `$gestao_atual` | gestão atual |
+| `$gestoes_anteriores` | gestões anteriores |
+| `$homenageados` | homenageados por ano |
+
+Para exibir o caractere `$` literalmente em uma página, escreva `$$`.
+
+## Cuidados gerais
+
+- Não edite diretamente os arquivos HTML em `site/`; eles são gerados novamente.
+- Não altere os marcadores existentes sem conferir em `src/paginas/` onde são usados.
+- Não faça commits de documentos internos ou fotos sem autorização.
+- Antes de alterações grandes, faça uma cópia do projeto.
+
+## Identidade visual
 
 | Cor | Código | Uso |
 |---|---|---|
-| Azul Profundo | `#003B8E` | títulos, faixas e rodapé |
-| Ciano Tecnológico | `#00B4D8` | detalhes (não usar em texto sobre branco) |
-| Cinza Grafite | `#4A4A4A` | texto |
+| Azul profundo | `#003B8E` | títulos, faixas e rodapé |
+| Ciano tecnológico | `#00B4D8` | detalhes; não usar em texto sobre branco |
+| Cinza grafite | `#4A4A4A` | texto |
 
-As cores ficam no início de `estilo.css`. Não distorça nem recolora a logomarca; no rodapé usamos a versão branca.
+As cores estão no início de `site/assets/estilo.css`. Não distorça, recolora ou redesenhe a logomarca. O rodapé usa a versão branca.
 
-## 6. Acessibilidade e responsividade
+## Acessibilidade e responsividade
 
-- Ao incluir imagens, preencha o `alt` com uma descrição.
-- Use textos de link claros, como "Regimento (PDF)", em vez de "clique aqui".
-- O VLibras depende do serviço `vlibras.gov.br` e de internet.
-- Depois de mudanças, teste no celular, no computador e só com o teclado (Tab, Enter e Esc).
+- Descreva imagens no atributo `alt`;
+- use textos de link claros, como “Regimento (PDF)”, em vez de “clique aqui”;
+- mantenha títulos em ordem hierárquica;
+- teste o site no computador, no celular e apenas pelo teclado;
+- use `Tab` para navegar, `Enter` para ativar controles e `Esc` para fechar elementos suportados.
 
-## 7. Antes da primeira publicação
+O VLibras depende do serviço `vlibras.gov.br` e de conexão com a internet.
 
-- [ ] Confirmar o coordenador atual e as datas do SBRC.
-- [ ] Conferir as homenagens (o ano de 2025 foi deduzido).
-- [ ] Incluir o comitê gestor atual e o e-mail da coordenação.
-- [ ] Testar o VLibras no site publicado.
-- [ ] Obter as fotos e a autorização de uso.
-- [ ] Apagar os `LEIAME.txt` de `site/arquivos/` e `site/fotos/`.
+## Publicação no GitHub Pages
 
-## 8. Fontes do conteúdo inicial
+O diretório `site/` é publicado pelo arquivo `.github/workflows/publish.yml` sempre que houver alterações na branch `main`.
 
-- Coordenador atual: http://www.larc.org.br/index.php/reunioes/138-2025-08-17-23-16-17
-- Gestões anteriores: https://ce-resd.sbc.org.br/?page_id=31
-- Prêmio: https://ce-resd.sbc.org.br/?page_id=296 , https://sbrc.sbc.org.br/2025/en/paineis/ , https://web.inf.ufpr.br/dinf/?p=2535 e https://ic.unicamp.br/noticia/12865/prof-edmundo-madeira-recebe-premio-destaque-sbrc-2026/
-- SBRC 2027: https://www.sbc.org.br/evento/xlv-simposio-brasileiro-de-redes-de-computadores-e-sistemas-distribuidos/
+### Primeira publicação
 
-## 9. Homologação no GitHub Pages
+1. Crie uma conta no GitHub e um repositório público.
+2. Envie o conteúdo deste projeto para o repositório.
+3. Confirme que a pasta `.github/workflows/publish.yml` foi enviada.
+4. Em **Settings > Pages**, configure **Source** como **GitHub Actions**.
+5. Vá em **Actions**, selecione **Publicar site** e execute o workflow.
+6. Quando a execução terminar com sucesso, o endereço será exibido em **Settings > Pages**.
 
-O site fica **público**. Na conta gratuita, o repositório também precisa ser público: não envie documentos internos nem fotos sem autorização.
+A branch `main` será usada automaticamente pelo workflow atual.
 
-### Primeira publicação (use um computador)
+### Atualizações
 
-1. Crie uma conta em github.com e um repositório novo, por exemplo `ce-resd`, marcado como **Public**.
-2. Descompacte o zip.
-3. No repositório, use **Add file > Upload files** e arraste `gerar.py`, `README.md` e as pastas `src` e `site`. Confirme em **Commit changes**.
-4. A pasta `.github` é oculta e pode não ir no passo 3. Use **Add file > Create new file**, digite o nome `.github/workflows/publish.yml`, cole o conteúdo do arquivo e confirme.
-5. Vá em **Settings > Pages** e, em **Source**, escolha **GitHub Actions**.
-6. Vá em **Actions > Publicar site > Run workflow**.
-7. Ao terminar (marca verde), o endereço aparece em **Settings > Pages**, no formato `https://SEU-USUARIO.github.io/ce-resd/`.
+No GitHub, edite os arquivos em `src/` e confirme as alterações por meio de um commit. A publicação começa automaticamente.
 
-### Alterações
+O workflow executa `python3 gerar-paginas.py` antes de publicar. Assim, o conteúdo de `site/` não precisa ser enviado ou atualizado manualmente.
 
-Abra o arquivo no GitHub, clique no lápis, edite e confirme em **Commit changes**. A publicação é automática, sem precisar de Python no seu computador. Se aparecer um X vermelho em **Actions**, abra a execução para ver o erro; o site anterior continua no ar.
+Se a execução apresentar um `X` vermelho em **Actions**, abra a execução para ler o erro. A versão anteriormente publicada continua disponível.
 
-### Evitar que buscadores indexem a versão de teste
+### Evitar indexação durante uma versão de teste
 
-Em `src/modelo.html`, dentro de `<head>`, acrescente:
+Em `src/modelo.html`, dentro de `<head>`, adicione:
 
 ```html
 <meta name="robots" content="noindex">
 ```
 
-**Remova essa linha antes de publicar na SBC.**
+Remova essa linha antes da publicação definitiva.
 
-### Depois de aprovado
+## Lista de verificação antes da publicação
 
-Envie para a SBC o conteúdo da pasta `site/` gerada com a versão aprovada: baixe o repositório (**Code > Download ZIP**) e rode `python3 gerar.py`.
+- [ ] Confirme o coordenador atual, o comitê gestor e o período da gestão.
+- [ ] Confirme as datas e o local do próximo SBRC.
+- [ ] Confira nomes, instituições e detalhes das homenagens.
+- [ ] Confira documentos e links externos.
+- [ ] Obtenha autorização de uso das fotos.
+- [ ] Execute o gerador e confira `site/index.html`.
+- [ ] Teste os links, o menu mobile, o teclado e o VLibras.
+- [ ] Remova os arquivos temporários de `site/arquivos/` e `site/fotos/`.
+- [ ] Remova eventuais configurações `noindex` usadas em testes.
