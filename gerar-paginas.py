@@ -1,4 +1,6 @@
-"""Monta as páginas do site: junta o conteúdo de src/ e grava o HTML em site/.
+"""
+Monta as páginas do site: junta o conteúdo do diretório "src" 
+e grava o HTML no diretório "site"
 
 Uso: python3 gerar-paginas.py
 
@@ -6,8 +8,8 @@ Uso: python3 gerar-paginas.py
     src/paginas/*.html  conteúdo próprio de cada página
     src/conteudo.json   menu, notícias, documentos, pessoas e fotos
 
-Nas páginas, marcadores como $documentos são substituídos por blocos de HTML
-montados pelas funções abaixo (a lista completa está em main).
+Nas páginas, marcadores como $documentos são substituídos por blocos HTML
+montados pelas funções definidas neste script.
 """
 
 import json
@@ -18,12 +20,12 @@ from pathlib import Path
 from string import Template
 from textwrap import indent
 
-RAIZ = Path(__file__).parent
+root = Path(__file__).parent
 
 
 def ler_conteudo():
-    """Lê src/conteudo.json. Se houver erro de digitação, diz em qual linha."""
-    arquivo = RAIZ / "src" / "conteudo.json"
+    """Lê o arquivo "src/conteudo.json". Se houver algum erro, informa em qual linha."""
+    arquivo = root / "src" / "conteudo.json"
     try:
         return json.loads(arquivo.read_text(encoding="utf-8"))
     except json.JSONDecodeError as erro:
@@ -43,7 +45,7 @@ meses = ("janeiro fevereiro março abril maio junho julho agosto "
 # Auxiliares
 
 def data_por_extenso(texto_iso):
-    """Converte "2026-05-26" em "26 de maio de 2026"."""
+    """Converte uma data no formato "yyyy-MM-dd" em "dd de mês de yyyy"."""
     try:
         dia = date.fromisoformat(texto_iso)
     except (TypeError, ValueError):
@@ -85,6 +87,7 @@ def atributo(valor):
 # Menu
 
 def montar_menu(pagina_atual):
+    """Gera o menu de navegação, com destaque para a página atual."""
     itens = []
     for numero, item in enumerate(conteudo["menu"]):
         link, rotulo = item["pagina"], item["rotulo"]
@@ -112,7 +115,11 @@ def montar_menu(pagina_atual):
 
 # Notícias e documentos
 
-def montar_cartao_noticia(noticia):
+def montar_card_noticia(noticia):
+    """
+    Cria um card de notícia, com data, título e resumo, 
+    para ser usado na página inicial e na página de notícias.
+    """
     artigo = envolver("<article>", [
         f'<time datetime="{atributo(noticia["data"])}">{texto(data_por_extenso(noticia["data"]))}</time>',
         f'<h3><a href="{atributo(noticia["link"])}">{texto(noticia["titulo"])}</a></h3>',
@@ -122,11 +129,13 @@ def montar_cartao_noticia(noticia):
 
 
 def montar_noticias(noticias):
-    cartoes = [montar_cartao_noticia(noticia) for noticia in noticias]
+    """Recebe uma lista de notícias e retorna uma lista de cards HTML."""
+    cartoes = [montar_card_noticia(noticia) for noticia in noticias]
     return envolver('<ul class="cartoes">', cartoes, "</ul>")
 
 
 def montar_documentos():
+    """Recebe a lista de documentos e retorna blocos expansíveis HTML."""
     blocos = []
     for documento in conteudo["documentos"]:
         itens = [f'<p>{documento["descricao"]}</p>']
@@ -144,9 +153,11 @@ def montar_documentos():
 
 
 # Pessoas
-
 def iniciais(nome):
-    """Primeira letra do primeiro e do último nome: "Antônio Abelém" vira "AA"."""
+    """
+    Retorna as iniciais do primeiro e do último nome.
+    Por exemplo, "Antônio Abelém" vira "AA".
+    """
     ignoradas = {"da", "das", "de", "do", "dos", "e", "jr.", "júnior",
                  "filho", "filha", "neto", "neta"}
     partes = [
@@ -159,9 +170,9 @@ def iniciais(nome):
 
 
 def montar_pessoa(nome, detalhe=""):
-    """Foto (ou iniciais, se não houver foto) ao lado do nome."""
+    """Coloca foto (ou iniciais, se não houver foto) ao lado do nome."""
     foto = conteudo["fotos"].get(nome)
-    if foto and not (RAIZ / "site" / foto).is_file():
+    if foto and not (root / "site" / foto).is_file():
         print(f"Aviso: foto não encontrada para {nome}: site/{foto}")
         foto = None
 
@@ -182,7 +193,7 @@ def montar_pessoas(pessoas):
 
 
 def montar_equipe(gestao):
-    """Uma gestão, separando quem coordena dos membros do comitê gestor."""
+    """Monta um bloco com a Coordenação e o Comitê Gestor de uma gestão."""
     coordenacao = montar_pessoas([(gestao["coordenacao"], gestao.get("instituicao", ""))])
 
     if gestao["comite"]:
@@ -199,11 +210,13 @@ def montar_equipe(gestao):
 
 
 def montar_gestao_atual():
+    """Monta um bloco com a Coordenação e o Comitê Gestor da gestão atual."""
     titulo = f'<h2>Gestão {texto(conteudo["gestao_atual"]["periodo"])}</h2>'
     return "\n".join([titulo] + montar_equipe(conteudo["gestao_atual"]))
 
 
 def montar_gestoes_anteriores():
+    """Monta blocos expansíveis com as gestões anteriores."""
     blocos = [
         bloco_expansivel(texto(gestao["periodo"]), montar_equipe(gestao),
                          aberto=(posicao == 0))  # só a mais recente começa aberta
@@ -213,6 +226,7 @@ def montar_gestoes_anteriores():
 
 
 def montar_homenagens():
+    """Monta uma lista de anos com as pessoas homenageadas em cada ano."""
     anos = []
     for edicao in conteudo["homenageados"]:
         pessoas = [(pessoa["nome"], pessoa["detalhe"]) for pessoa in edicao["pessoas"]]
@@ -255,9 +269,9 @@ def ler_pagina(caminho):
 
 def main():
     try:
-        modelo = Template((RAIZ / "src/modelo.html").read_text(encoding="utf-8"))
+        modelo = Template((root / "src/modelo.html").read_text(encoding="utf-8"))
     except FileNotFoundError:
-        sys.exit(f"Erro: modelo não encontrado: {RAIZ / 'src/modelo.html'}")
+        sys.exit(f"Erro: modelo não encontrado: {root / 'src/modelo.html'}")
     except OSError as erro:
         sys.exit(f"Erro ao ler o modelo: {erro}")
 
@@ -271,12 +285,12 @@ def main():
         "homenageados": montar_homenagens(),
     }
 
-    pasta_paginas = RAIZ / "src/paginas"
+    pasta_paginas = root / "src/paginas"
     origens = sorted(pasta_paginas.glob("*.html"))
     if not origens:
         sys.exit(f"Erro: nenhuma página encontrada em {pasta_paginas}.")
 
-    pasta_site = RAIZ / "site"
+    pasta_site = root / "site"
     pasta_site.mkdir(parents=True, exist_ok=True)
     nomes_originais = {origem.name for origem in origens}
 
@@ -300,7 +314,7 @@ def main():
 
         (pasta_site / origem.name).write_text(html, encoding="utf-8")
 
-    print("Site gerado em", RAIZ / "site")
+    print("Site gerado em", root / "site")
 
 
 if __name__ == "__main__":
