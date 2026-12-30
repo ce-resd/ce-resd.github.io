@@ -443,7 +443,7 @@ summary {
 /* 7. Rodapé ---------------------------------------------------------------- */
 
 .rodape {
-  padding: 2.5rem 0 5rem;   /* folga embaixo para o botão do VLibras */
+  padding: 1.5rem 0 3rem;   /* folga embaixo para o botão do VLibras */
   font-size: .92rem;
   color: #fff;
   background: var(--azul);
@@ -458,9 +458,16 @@ summary {
   gap: 2rem;
 }
 
-.rodape img {
-  width: min(18rem, 100%);
-  height: auto;
+.rodape-logotipos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.rodape-logotipos img {
+  width: auto;
+  height: 9.438rem;
 }
 
 .rodape ul {
@@ -514,6 +521,10 @@ summary {
 
 /* Celulares: uma coluna */
 @media (max-width: 46rem) {
+  .rodape-logotipos img {
+    height: 7.26rem;
+  }
+
   .abertura .container,
   .duas-colunas {
     grid-template-columns: 1fr;

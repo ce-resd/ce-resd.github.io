@@ -247,7 +247,7 @@ Para exibir o caractere `$` literalmente em uma página, escreva `$$`.
 | Ciano tecnológico | `#00B4D8` | detalhes; não usar em texto sobre branco |
 | Cinza grafite | `#4A4A4A` | texto |
 
-As cores estão no início de `site/assets/estilo.css`. Não distorça, recolora ou redesenhe a logomarca. O rodapé usa a versão branca.
+As cores estão no início de `site/assets/style.css`. Não distorça, recolora ou redesenhe a logomarca. O rodapé usa a versão branca.
 
 ## Acessibilidade e responsividade
 
