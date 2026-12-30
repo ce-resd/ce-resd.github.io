@@ -13,12 +13,12 @@
       "rotulo": "Eventos",
       "subitens": [
         {
-          "pagina": "eventos.html",
-          "rotulo": "Todos os eventos"
-        },
-        {
           "pagina": "sbrc.html",
           "rotulo": "SBRC"
+        },
+        {
+          "pagina": "errc.html",
+          "rotulo": "ERRC"
         }
       ]
     },
