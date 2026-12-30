@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Gerar as páginas
-        run: python3 gerar.py
+        run: python3 gerar-paginas.py
 
       - name: Empacotar a pasta site/
         uses: actions/upload-pages-artifact@v4

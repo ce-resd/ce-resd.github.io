@@ -1,18 +1,19 @@
-#!/usr/bin/env python3
 """Monta as páginas do site: junta o conteúdo de src/ e grava o HTML em site/.
 
-Uso:  python3 gerar.py        (só precisa do Python 3.7+, sem bibliotecas extras)
+Uso: python3 gerar-paginas.py
 
     src/modelo.html     cabeçalho e rodapé comuns a todas as páginas
-    src/paginas/*.html  o conteúdo próprio de cada página
+    src/paginas/*.html  conteúdo próprio de cada página
     src/conteudo.json   menu, notícias, documentos, pessoas e fotos
 
 Nas páginas, marcadores como $documentos são substituídos por blocos de HTML
 montados pelas funções abaixo (a lista completa está em main).
 """
+
 import json
 import sys
 from datetime import date
+from html import escape
 from pathlib import Path
 from string import Template
 from textwrap import indent
@@ -26,22 +27,28 @@ def ler_conteudo():
     try:
         return json.loads(arquivo.read_text(encoding="utf-8"))
     except json.JSONDecodeError as erro:
-        sys.exit(f"Erro em src/conteudo.json, linha {erro.lineno}, coluna {erro.colno}: "
+        sys.exit(f"Erro em {arquivo}, linha {erro.lineno}, coluna {erro.colno}: "
                  "confira vírgulas, aspas e colchetes nessa linha e na anterior.")
+    except FileNotFoundError:
+        sys.exit(f"Erro: arquivo não encontrado: {arquivo}")
+    except OSError as erro:
+        sys.exit(f"Erro ao ler {arquivo}: {erro}")
 
+conteudo = ler_conteudo()
 
-CONTEUDO = ler_conteudo()
-
-MESES = ("janeiro fevereiro março abril maio junho julho agosto "
+meses = ("janeiro fevereiro março abril maio junho julho agosto "
          "setembro outubro novembro dezembro").split()
 
 
-# ---------------------------------------------------------------- Auxiliares
+# Auxiliares
 
 def data_por_extenso(texto_iso):
     """Converte "2026-05-26" em "26 de maio de 2026"."""
-    dia = date.fromisoformat(texto_iso)
-    return f"{dia.day} de {MESES[dia.month - 1]} de {dia.year}"
+    try:
+        dia = date.fromisoformat(texto_iso)
+    except (TypeError, ValueError):
+        sys.exit(f"Erro: data inválida {texto_iso!r}; use o formato AAAA-MM-DD.")
+    return f"{dia.day} de {meses[dia.month - 1]} de {dia.year}"
 
 
 def envolver(abertura, itens, fechamento):
@@ -65,11 +72,21 @@ def marca_pagina_atual(link, pagina_atual):
     return ' aria-current="page"' if link == pagina_atual else ""
 
 
-# ---------------------------------------------------------------------- Menu
+def texto(valor):
+    """Escapa texto que será usado dentro do conteúdo HTML."""
+    return escape(str(valor), quote=False)
+
+
+def atributo(valor):
+    """Escapa texto que será usado dentro de um atributo HTML."""
+    return escape(str(valor), quote=True)
+
+
+# Menu
 
 def montar_menu(pagina_atual):
     itens = []
-    for numero, item in enumerate(CONTEUDO["menu"]):
+    for numero, item in enumerate(conteudo["menu"]):
         link, rotulo = item["pagina"], item["rotulo"]
         subitens = item.get("subitens", [])
         paginas_do_item = [link] + [sub["pagina"] for sub in subitens]
@@ -77,29 +94,29 @@ def montar_menu(pagina_atual):
 
         if not subitens:
             atual = marca_pagina_atual(link, pagina_atual)
-            itens.append(f'<li{classe}><a href="{link}"{atual}>{rotulo}</a></li>')
+            itens.append(f'<li{classe}><a href="{atributo(link)}"{atual}>{texto(rotulo)}</a></li>')
             continue
 
         links = [
-            f'<li><a href="{sub["pagina"]}"{marca_pagina_atual(sub["pagina"], pagina_atual)}>'
-            f'{sub["rotulo"]}</a></li>'
+            f'<li><a href="{atributo(sub["pagina"])}"{marca_pagina_atual(sub["pagina"], pagina_atual)}>'
+            f'{texto(sub["rotulo"])}</a></li>'
             for sub in subitens
         ]
         botao = (f'<button type="button" aria-expanded="false" '
-                 f'aria-controls="submenu-{numero}">{rotulo}</button>')
+                 f'aria-controls="submenu-{numero}">{texto(rotulo)}</button>')
         submenu = envolver(f'<ul id="submenu-{numero}" class="submenu">', links, "</ul>")
         itens.append(envolver(f"<li{classe}>", [botao, submenu], "</li>"))
 
     return "\n".join(itens)
 
 
-# ------------------------------------------------------ Notícias e documentos
+# Notícias e documentos
 
 def montar_cartao_noticia(noticia):
     artigo = envolver("<article>", [
-        f'<time datetime="{noticia["data"]}">{data_por_extenso(noticia["data"])}</time>',
-        f'<h3><a href="{noticia["link"]}">{noticia["titulo"]}</a></h3>',
-        f'<p>{noticia["resumo"]}</p>',
+        f'<time datetime="{atributo(noticia["data"])}">{texto(data_por_extenso(noticia["data"]))}</time>',
+        f'<h3><a href="{atributo(noticia["link"])}">{texto(noticia["titulo"])}</a></h3>',
+        f'<p>{texto(noticia["resumo"])}</p>',
     ], "</article>")
     return envolver("<li>", [artigo], "</li>")
 
@@ -111,41 +128,51 @@ def montar_noticias(noticias):
 
 def montar_documentos():
     blocos = []
-    for documento in CONTEUDO["documentos"]:
+    for documento in conteudo["documentos"]:
         itens = [f'<p>{documento["descricao"]}</p>']
         for arquivo in documento["arquivos"]:
-            itens.append(f'<p><a href="{arquivo["endereco"]}">{arquivo["nome"]}</a></p>')
+            itens.append(
+                f'<p><a href="{atributo(arquivo["endereco"])}">'
+                f'{texto(arquivo["nome"])}</a></p>'
+            )
         if not documento["arquivos"]:
             itens.append('<p class="selo">Arquivo em breve</p>')
 
-        blocos.append(bloco_expansivel(documento["titulo"], itens,
-                                       identificador=documento["id"]))
+        blocos.append(bloco_expansivel(texto(documento["titulo"]), itens,
+                                       identificador=atributo(documento["id"])))
     return "\n".join(blocos)
 
 
-# ------------------------------------------------------------------- Pessoas
+# Pessoas
 
 def iniciais(nome):
     """Primeira letra do primeiro e do último nome: "Antônio Abelém" vira "AA"."""
-    # Ignora "de", "da" (minúsculas) e "Jr."
-    partes = [parte for parte in nome.split() if parte[0].isupper() and parte != "Jr."]
-    return partes[0][0] + partes[-1][0]
+    ignoradas = {"da", "das", "de", "do", "dos", "e", "jr.", "júnior",
+                 "filho", "filha", "neto", "neta"}
+    partes = [
+        parte for parte in nome.split()
+        if parte and parte.casefold() not in ignoradas
+    ]
+    if not partes:
+        return "?"
+    return partes[0][0].upper() + (partes[-1][0].upper() if len(partes) > 1 else "")
 
 
 def montar_pessoa(nome, detalhe=""):
     """Foto (ou iniciais, se não houver foto) ao lado do nome."""
-    foto = CONTEUDO["fotos"].get(nome)
+    foto = conteudo["fotos"].get(nome)
     if foto and not (RAIZ / "site" / foto).is_file():
         print(f"Aviso: foto não encontrada para {nome}: site/{foto}")
         foto = None
 
     if foto:
-        imagem = f'<img class="foto" src="{foto}" alt="" width="72" height="72" loading="lazy">'
+        imagem = (f'<img class="foto" src="{atributo(foto)}" alt="" '
+                  f'width="72" height="72" loading="lazy">')
     else:
         imagem = f'<span class="foto" aria-hidden="true">{iniciais(nome)}</span>'
 
-    extra = f"<small>{detalhe}</small>" if detalhe else ""
-    return f'<li class="pessoa">{imagem}<span><strong>{nome}</strong>{extra}</span></li>'
+    extra = f"<small>{texto(detalhe)}</small>" if detalhe else ""
+    return f'<li class="pessoa">{imagem}<span><strong>{texto(nome)}</strong>{extra}</span></li>'
 
 
 def montar_pessoas(pessoas):
@@ -172,61 +199,106 @@ def montar_equipe(gestao):
 
 
 def montar_gestao_atual():
-    titulo = f'<h2>Gestão {CONTEUDO["gestao_atual"]["periodo"]}</h2>'
-    return "\n".join([titulo] + montar_equipe(CONTEUDO["gestao_atual"]))
+    titulo = f'<h2>Gestão {texto(conteudo["gestao_atual"]["periodo"])}</h2>'
+    return "\n".join([titulo] + montar_equipe(conteudo["gestao_atual"]))
 
 
 def montar_gestoes_anteriores():
     blocos = [
-        bloco_expansivel(gestao["periodo"], montar_equipe(gestao),
+        bloco_expansivel(texto(gestao["periodo"]), montar_equipe(gestao),
                          aberto=(posicao == 0))  # só a mais recente começa aberta
-        for posicao, gestao in enumerate(CONTEUDO["gestoes_anteriores"])
+        for posicao, gestao in enumerate(conteudo["gestoes_anteriores"])
     ]
     return "\n".join(blocos)
 
 
 def montar_homenagens():
     anos = []
-    for edicao in CONTEUDO["homenageados"]:
+    for edicao in conteudo["homenageados"]:
         pessoas = [(pessoa["nome"], pessoa["detalhe"]) for pessoa in edicao["pessoas"]]
-        anos.append(envolver("<li>", [f'<h3>{edicao["ano"]}</h3>', montar_pessoas(pessoas)], "</li>"))
+        anos.append(envolver(
+            "<li>",
+            [f'<h3>{texto(edicao["ano"])}</h3>', montar_pessoas(pessoas)],
+            "</li>",
+        ))
     return envolver('<ol class="linha-do-tempo" reversed>', anos, "</ol>")
 
 
-# ------------------------------------------------------- Geração das páginas
+# Geração das páginas
 
 def ler_pagina(caminho):
     """Separa o comentário inicial (título e descrição) do conteúdo da página."""
-    cabecalho, corpo = caminho.read_text(encoding="utf-8").split("-->", 1)
+    try:
+        conteudo_pagina = caminho.read_text(encoding="utf-8")
+    except OSError as erro:
+        sys.exit(f"Erro ao ler {caminho}: {erro}")
+
+    if "-->" not in conteudo_pagina:
+        sys.exit(f"Erro em {caminho}: comentário de cabeçalho não foi fechado com -->.")
+
+    cabecalho, corpo = conteudo_pagina.split("-->", 1)
     dados = {}
     for linha in cabecalho.replace("<!--", "").strip().splitlines():
+        linha = linha.strip()
+        if not linha:
+            continue
+        if ":" not in linha:
+            sys.exit(f"Erro em {caminho}: linha inválida no cabeçalho: {linha!r}")
         chave, valor = linha.split(":", 1)
         dados[chave.strip()] = valor.strip()
+
+    for campo in ("titulo", "descricao"):
+        if campo not in dados or not dados[campo]:
+            sys.exit(f"Erro em {caminho}: o cabeçalho precisa informar '{campo}'.")
     return dados, corpo.strip()
 
 
 def main():
-    modelo = Template((RAIZ / "src/modelo.html").read_text(encoding="utf-8"))
+    try:
+        modelo = Template((RAIZ / "src/modelo.html").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        sys.exit(f"Erro: modelo não encontrado: {RAIZ / 'src/modelo.html'}")
+    except OSError as erro:
+        sys.exit(f"Erro ao ler o modelo: {erro}")
 
     # Marcadores que podem ser usados em qualquer página de src/paginas/
     blocos = {
-        "ultimas_noticias": montar_noticias(CONTEUDO["noticias"][:3]),
-        "todas_noticias": montar_noticias(CONTEUDO["noticias"]),
+        "ultimas_noticias": montar_noticias(conteudo["noticias"][:3]),
+        "todas_noticias": montar_noticias(conteudo["noticias"]),
         "documentos": montar_documentos(),
         "gestao_atual": montar_gestao_atual(),
         "gestoes_anteriores": montar_gestoes_anteriores(),
         "homenageados": montar_homenagens(),
     }
 
-    for origem in sorted((RAIZ / "src/paginas").glob("*.html")):
+    pasta_paginas = RAIZ / "src/paginas"
+    origens = sorted(pasta_paginas.glob("*.html"))
+    if not origens:
+        sys.exit(f"Erro: nenhuma página encontrada em {pasta_paginas}.")
+
+    pasta_site = RAIZ / "site"
+    pasta_site.mkdir(parents=True, exist_ok=True)
+    nomes_originais = {origem.name for origem in origens}
+
+    for destino in pasta_site.glob("*.html"):
+        if destino.name not in nomes_originais:
+            destino.unlink()
+
+    for origem in origens:
         dados, corpo = ler_pagina(origem)
-        html = modelo.substitute(
-            titulo=dados["titulo"],
-            descricao=dados["descricao"],
-            menu=indent(montar_menu(origem.name), " " * 10),
-            conteudo=indent(Template(corpo).substitute(blocos), " " * 4),
-        )
-        (RAIZ / "site" / origem.name).write_text(html, encoding="utf-8")
+        try:
+            html = modelo.substitute(
+                titulo=texto(dados["titulo"]),
+                descricao=texto(dados["descricao"]),
+                menu=indent(montar_menu(origem.name), " " * 10),
+                conteudo=indent(Template(corpo).substitute(blocos), " " * 4),
+            )
+        except KeyError as erro:
+            sys.exit(f"Erro em {origem}: marcador desconhecido ou não disponível: {erro}")
+        except ValueError as erro:
+            sys.exit(f"Erro em {origem}: marcador inválido no conteúdo: {erro}")
+
+        (pasta_site / origem.name).write_text(html, encoding="utf-8")
 
     print("Site gerado em", RAIZ / "site")
 
