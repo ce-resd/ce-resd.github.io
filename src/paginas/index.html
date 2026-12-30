@@ -10,20 +10,38 @@
       <p>Sociedade Brasileira de Computação</p>
     </div>
 
-    <!-- Desenho decorativo de uma rede (ignorado por leitores de tela) -->
-    <svg class="rede" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
-      <path class="rede-ligacoes" d="M40 60L130 30 210 90 290 50 M40 60L90 150 210 90 250 180 90 150 130 30
-                                     M250 180L290 50 M90 150L150 215 250 180"/>
-      <g class="rede-nos">
-        <circle cx="40" cy="60" r="7"/>
-        <circle cx="130" cy="30" r="9"/>
-        <circle cx="210" cy="90" r="13"/>
-        <circle cx="290" cy="50" r="7"/>
-        <circle cx="90" cy="150" r="11"/>
-        <circle cx="250" cy="180" r="9"/>
-        <circle cx="150" cy="215" r="6"/>
-      </g>
-    </svg>
+    <!-- Rede animada: decorativa, ignorada por leitores de tela -->
+    <div class="rede-quadro">
+      <svg class="rede" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+        <path class="rede-ligacoes" d="M40 60L130 30 210 90 290 50 M40 60L90 150 210 90 250 180 90 150 130 30
+                                       M250 180L290 50 M90 150L150 215 250 180"/>
+
+        <!-- Cada caminho abaixo é o trajeto de um pacote -->
+        <g class="rede-pacotes">
+          <path d="M40 60L130 30 210 90" pathLength="100"/>
+          <path d="M290 50L210 90 90 150" pathLength="100"/>
+          <path d="M150 215L250 180 90 150 40 60" pathLength="100"/>
+          <path d="M130 30L90 150 150 215" pathLength="100"/>
+          <path d="M210 90L250 180 290 50" pathLength="100"/>
+        </g>
+
+        <g class="rede-nos">
+          <circle cx="40" cy="60" r="7"/>
+          <circle cx="130" cy="30" r="9"/>
+          <circle cx="210" cy="90" r="13"/>
+          <circle cx="290" cy="50" r="7"/>
+          <circle cx="90" cy="150" r="11"/>
+          <circle cx="250" cy="180" r="9"/>
+          <circle cx="150" cy="215" r="6"/>
+        </g>
+      </svg>
+      <button type="button" class="rede-botao" aria-label="Pausar animação" title="Pausar animação" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path class="icone-pausar" d="M7 5h3v14H7zM14 5h3v14h-3z"/>
+          <path class="icone-retomar" d="M8 5l11 7-11 7z"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </div>
 

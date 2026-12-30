@@ -241,7 +241,12 @@ nav button::after {
   padding: 3.5rem 0;
 }
 
+.rede-quadro {
+  text-align: right;    /* posição do botão de pausa */
+}
+
 .rede {
+  display: block;
   width: 100%;
   height: auto;
 }
@@ -255,6 +260,79 @@ nav button::after {
 
 .rede-nos {
   fill: var(--ciano);
+}
+
+/* Pacotes: um traço curtíssimo, de pontas redondas, que desliza pelo trajeto */
+.rede-pacotes {
+  display: none;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: .1 200;   /* tamanho do ponto e do intervalo */
+}
+
+.animada .rede-pacotes {
+  display: inline;
+}
+
+.animada .rede-pacotes path {
+  animation: enviar-pacote 3s linear infinite;
+}
+
+/* Durações e inícios diferentes evitam que os pacotes andem juntos */
+.animada .rede-pacotes path:nth-child(2) { animation-duration: 4s;   animation-delay: -1s; }
+.animada .rede-pacotes path:nth-child(3) { animation-duration: 6s;   animation-delay: -3s; }
+.animada .rede-pacotes path:nth-child(4) { animation-duration: 3.5s; animation-delay: -2s; }
+.animada .rede-pacotes path:nth-child(5) { animation-duration: 3.5s; animation-delay: -4s; }
+
+@keyframes enviar-pacote {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -100; }   /* 100 = trajeto inteiro (pathLength) */
+}
+
+.pausada .rede-pacotes path {
+  animation-play-state: paused !important;
+}
+
+.rede-botao {
+  width: 32px;            /* área de toque confortável */
+  height: 32px;
+  padding: 0;
+  color: #fff;
+  background: none;
+  border: 1px solid #fff;
+  border-radius: 8px;     /* use 50% para um botão circular */
+  opacity: .5;            /* discreto até receber o mouse ou o foco */
+  cursor: pointer;
+}
+
+.rede-botao:hover,
+.rede-botao:focus-visible {
+  opacity: 1;
+}
+
+.rede-botao svg {
+  fill: currentColor;
+  vertical-align: middle;
+}
+
+/* Mostra só o ícone da ação disponível */
+.icone-retomar,
+.pausada .icone-pausar {
+  display: none;
+}
+
+.pausada .icone-retomar {
+  display: inline;
+}
+
+/* Quem pede menos movimento no sistema vê a rede parada */
+@media (prefers-reduced-motion: reduce) {
+  .animada .rede-pacotes,
+  .rede-botao {
+    display: none;
+  }
 }
 
 /* 6. Seções e componentes -------------------------------------------------- */
@@ -544,8 +622,9 @@ summary {
     padding: 2.5rem 0;
   }
 
-  .rede {
-    display: none;
+  .rede-quadro {
+    width: min(20rem, 100%);
+    margin-inline: auto;
   }
 
   /* A tabela vira blocos empilhados */

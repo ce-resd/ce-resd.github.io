@@ -19,6 +19,7 @@ site/
   arquivos/                  documentos para download, como PDFs
   fotos/                     fotos das pessoas
   assets/                    CSS, JavaScript, fontes e imagens
+    rede.js                  anima a rede da página inicial
 .github/workflows/publish.yml publica o diretório site/ no GitHub Pages
 README.md                    este guia
 ```
