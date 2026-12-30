@@ -176,6 +176,8 @@ A data deve usar o formato `AAAA-MM-DD`. A página inicial mostra automaticament
 
 Uma lista vazia (`[]`) faz o documento aparecer com o selo “Arquivo em breve”.
 
+Cada arquivo recebe automaticamente um ícone do [Bootstrap Icons](https://icons.getbootstrap.com/) conforme a extensão do `endereco` (PDF, texto, planilha, apresentação, imagem ou compactado); outras extensões usam um ícone genérico. Os ícones ficam em `site/assets/icones/`.
+
 ### Atualizar o SBRC
 
 - Em `src/paginas/index.html`, atualize o bloco “Destaque” para o destaque da edição atual.

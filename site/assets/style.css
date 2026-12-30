@@ -532,6 +532,24 @@ summary {
   cursor: pointer;
 }
 
+/* Ícones dos documentos, conforme a extensão do arquivo */
+.arquivo {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.icone-arquivo {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ciano);
+}
+
+.icone-arquivo svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+
 /* 7. Rodapé ---------------------------------------------------------------- */
 
 .rodape {

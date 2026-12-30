@@ -6,9 +6,10 @@
   <title>Documentos | CE-RESD / SBC</title>
   <meta name="description" content="Regimento, atas, manuais e identidade visual da CE-RESD.">
   <link rel="icon" href="assets/icone.png">
-  <link rel="stylesheet" href="assets/estilo.css">
+  <link rel="stylesheet" href="assets/style.css">
   <script src="assets/menu.js" defer></script>
   <script src="assets/documentos.js" defer></script>
+  <script src="assets/rede.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -27,20 +28,21 @@
           <li>
             <button type="button" aria-expanded="false" aria-controls="submenu-2">Eventos</button>
             <ul id="submenu-2" class="submenu">
-              <li><a href="eventos.html">Todos os eventos</a></li>
               <li><a href="sbrc.html">SBRC</a></li>
+              <li><a href="errc.html">ERRC</a></li>
             </ul>
           </li>
           <li class="ativo">
             <button type="button" aria-expanded="false" aria-controls="submenu-3">Documentos</button>
             <ul id="submenu-3" class="submenu">
               <li><a href="documentos.html#regimento">Regimento</a></li>
-              <li><a href="documentos.html#atas">Atas</a></li>
+              <li><a href="documentos.html#atas">Atas de Reuniões</a></li>
               <li><a href="documentos.html#manual-sbrc">Manual de Organização do SBRC</a></li>
               <li><a href="documentos.html#identidade">Identidade Visual</a></li>
             </ul>
           </li>
           <li><a href="homenagens.html">Homenagens</a></li>
+          <li><a href="memorial.html">Memorial SBRC</a></li>
           <li><a href="coordenacao.html">Coordenação</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
@@ -53,33 +55,39 @@
     <div class="faixa">
       <div class="container">
         <h1>Documentos</h1>
-        <p>Documentos de referência da comissão.</p>
       </div>
     </div>
 
     <!-- A lista é editada em src/conteudo.json -->
     <section>
       <div class="container">
-        <h2>Documentos oficiais</h2>
         <details id="regimento">
       <summary>Regimento</summary>
-      <p>Normas de funcionamento da comissão.</p>
+      <p>Normas de funcionamento da CE-RESD</p>
       <p class="selo">Arquivo em breve</p>
     </details>
     <details id="atas">
-      <summary>Atas</summary>
-      <p>Registros das reuniões. Há atas de reuniões conjuntas no <a href="http://www.larc.org.br/index.php/reunioes">site do LARC</a>.</p>
+      <summary>Atas de Reuniões</summary>
+      <p>Registros das reuniões ordinárias da CE-RESD, geralmente realizadas em conjunto com as do LARC</p>
       <p class="selo">Arquivo em breve</p>
     </details>
     <details id="manual-sbrc">
       <summary>Manual de Organização do SBRC</summary>
-      <p>Orientações para as equipes organizadoras.</p>
+      <p>Orientações para as equipes organizadoras</p>
       <p class="selo">Arquivo em breve</p>
     </details>
     <details id="identidade">
       <summary>Identidade Visual</summary>
-      <p>Logomarca e manual da marca.</p>
-      <p><a href="assets/logo-completa.png">Logomarca (PNG)</a></p>
+      <p>Logomarca e Manual de Identidade Visual da CE-RESD</p>
+      <p><a class="arquivo" href="assets/logo-completa.png"><span class="icone-arquivo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-png" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zm-3.76 8.132q.114.23.14.492h-.776a.8.8 0 0 0-.097-.249.7.7 0 0 0-.17-.19.7.7 0 0 0-.237-.126 1 1 0 0 0-.299-.044q-.427 0-.665.302-.234.301-.234.85v.498q0 .351.097.615a.9.9 0 0 0 .304.413.87.87 0 0 0 .519.146 1 1 0 0 0 .457-.096.67.67 0 0 0 .272-.264q.09-.164.091-.363v-.255H8.82v-.59h1.576v.798q0 .29-.097.55a1.3 1.3 0 0 1-.293.458 1.4 1.4 0 0 1-.495.313q-.296.111-.697.111a2 2 0 0 1-.753-.132 1.45 1.45 0 0 1-.533-.377 1.6 1.6 0 0 1-.32-.58 2.5 2.5 0 0 1-.105-.745v-.506q0-.543.2-.95.201-.406.582-.633.384-.228.926-.228.357 0 .636.1.281.1.48.275.2.176.314.407Zm-8.64-.706H0v4h.791v-1.343h.803q.43 0 .732-.172.305-.177.463-.475a1.4 1.4 0 0 0 .161-.677q0-.374-.158-.677a1.2 1.2 0 0 0-.46-.477q-.3-.18-.732-.179m.545 1.333a.8.8 0 0 1-.085.381.57.57 0 0 1-.238.24.8.8 0 0 1-.375.082H.788v-1.406h.66q.327 0 .512.182.185.181.185.521m1.964 2.666V13.25h.032l1.761 2.675h.656v-3.999h-.75v2.66h-.032l-1.752-2.66h-.662v4z"/>
+      </svg></span>Logomarca da CE-RESD - versão colorida (PNG)</a></p>
+      <p><a class="arquivo" href="assets/logo-completa.pdf"><span class="icone-arquivo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-pdf" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2h-1v-1h1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM1.6 11.85H0v3.999h.791v-1.342h.803q.43 0 .732-.173.305-.175.463-.474a1.4 1.4 0 0 0 .161-.677q0-.375-.158-.677a1.2 1.2 0 0 0-.46-.477q-.3-.18-.732-.179m.545 1.333a.8.8 0 0 1-.085.38.57.57 0 0 1-.238.241.8.8 0 0 1-.375.082H.788V12.48h.66q.327 0 .512.181.185.183.185.522m1.217-1.333v3.999h1.46q.602 0 .998-.237a1.45 1.45 0 0 0 .595-.689q.196-.45.196-1.084 0-.63-.196-1.075a1.43 1.43 0 0 0-.589-.68q-.396-.234-1.005-.234zm.791.645h.563q.371 0 .609.152a.9.9 0 0 1 .354.454q.118.302.118.753a2.3 2.3 0 0 1-.068.592 1.1 1.1 0 0 1-.196.422.8.8 0 0 1-.334.252 1.3 1.3 0 0 1-.483.082h-.563zm3.743 1.763v1.591h-.79V11.85h2.548v.653H7.896v1.117h1.606v.638z"/>
+      </svg></span>Logomarca da CE-RESD - versão colorida (PDF)</a></p>
+      <p><a class="arquivo" href="assets/logo-branca.png"><span class="icone-arquivo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-png" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zm-3.76 8.132q.114.23.14.492h-.776a.8.8 0 0 0-.097-.249.7.7 0 0 0-.17-.19.7.7 0 0 0-.237-.126 1 1 0 0 0-.299-.044q-.427 0-.665.302-.234.301-.234.85v.498q0 .351.097.615a.9.9 0 0 0 .304.413.87.87 0 0 0 .519.146 1 1 0 0 0 .457-.096.67.67 0 0 0 .272-.264q.09-.164.091-.363v-.255H8.82v-.59h1.576v.798q0 .29-.097.55a1.3 1.3 0 0 1-.293.458 1.4 1.4 0 0 1-.495.313q-.296.111-.697.111a2 2 0 0 1-.753-.132 1.45 1.45 0 0 1-.533-.377 1.6 1.6 0 0 1-.32-.58 2.5 2.5 0 0 1-.105-.745v-.506q0-.543.2-.95.201-.406.582-.633.384-.228.926-.228.357 0 .636.1.281.1.48.275.2.176.314.407Zm-8.64-.706H0v4h.791v-1.343h.803q.43 0 .732-.172.305-.177.463-.475a1.4 1.4 0 0 0 .161-.677q0-.374-.158-.677a1.2 1.2 0 0 0-.46-.477q-.3-.18-.732-.179m.545 1.333a.8.8 0 0 1-.085.381.57.57 0 0 1-.238.24.8.8 0 0 1-.375.082H.788v-1.406h.66q.327 0 .512.182.185.181.185.521m1.964 2.666V13.25h.032l1.761 2.675h.656v-3.999h-.75v2.66h-.032l-1.752-2.66h-.662v4z"/>
+      </svg></span>Logomarca da CE-RESD - versão branca (PNG)</a></p>
     </details>
       </div>
     </section>
@@ -88,10 +96,14 @@
   <!-- Rodapé -->
   <footer class="rodape">
     <div class="container">
-      <img src="assets/logo-branca.png" width="944" height="853" loading="lazy"
-           alt="CE-RESD, Comissão Especial de Redes de Computadores e Sistemas Distribuídos, Sociedade Brasileira de Computação">
+      <div class="rodape-logotipos">
+        <img src="assets/logo-branca.png" width="944" height="853" loading="lazy"
+             alt="CE-RESD, Comissão Especial de Redes de Computadores e Sistemas Distribuídos">
+        <img src="assets/logo-sbc_branca.png" width="3540" height="5318" loading="lazy"
+             alt="Sociedade Brasileira de Computação">
+      </div>
       <ul>
-        <li><a href="https://www.sbc.org.br">Portal da SBC</a></li>
+        <li><a href="https://www.sbc.org.br">SBC</a></li>
         <li><a href="https://sol.sbc.org.br/index.php/sbrc/index">Anais do SBRC (SOL)</a></li>
         <li><a href="http://www.larc.org.br">LARC</a></li>
         <li><a href="contato.html">Contato</a></li>

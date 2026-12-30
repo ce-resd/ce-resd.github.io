@@ -19,6 +19,7 @@ from html import escape
 from pathlib import Path
 from string import Template
 from textwrap import indent
+from urllib.parse import urlsplit
 
 root = Path(__file__).parent
 
@@ -134,6 +135,35 @@ def montar_noticias(noticias):
     return envolver('<ul class="cartoes">', cartoes, "</ul>")
 
 
+# extensão: ícone em site/assets/icones/
+tipos_de_arquivo = {
+    "pdf": "filetype-pdf",
+    "doc": "filetype-doc",
+    "docx": "filetype-docx",
+    "odt": "file-earmark-text",
+    "xls": "filetype-xls",
+    "xlsx": "filetype-xlsx",
+    "csv": "filetype-csv",
+    "ods": "file-earmark-spreadsheet",
+    "ppt": "filetype-ppt",
+    "pptx": "filetype-pptx",
+    "odp": "file-earmark-slides",
+    "png": "filetype-png",
+    "jpg": "filetype-jpg",
+    "jpeg": "filetype-jpg",
+    "svg": "filetype-svg",
+    "zip": "file-earmark-zip",
+}
+
+
+def icone_arquivo(endereco):
+    """Ícone (Bootstrap Icons) que indica o tipo do arquivo, pela extensão."""
+    extensao = Path(urlsplit(endereco).path).suffix[1:].lower()
+    tipo_icone = tipos_de_arquivo.get(extensao, "file-earmark")
+    svg = (root / "site/assets/icones" / f"{tipo_icone}.svg").read_text(encoding="utf-8")
+    return f'<span class="icone-arquivo" aria-hidden="true">{svg.strip()}</span>'
+
+
 def montar_documentos():
     """Recebe a lista de documentos e retorna blocos expansíveis HTML."""
     blocos = []
@@ -141,8 +171,8 @@ def montar_documentos():
         itens = [f'<p>{documento["descricao"]}</p>']
         for arquivo in documento["arquivos"]:
             itens.append(
-                f'<p><a href="{atributo(arquivo["endereco"])}">'
-                f'{texto(arquivo["nome"])}</a></p>'
+                f'<p><a class="arquivo" href="{atributo(arquivo["endereco"])}">'
+                f'{icone_arquivo(arquivo["endereco"])}{texto(arquivo["nome"])}</a></p>'
             )
         if not documento["arquivos"]:
             itens.append('<p class="selo">Arquivo em breve</p>')

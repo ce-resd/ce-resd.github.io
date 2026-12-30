@@ -32,7 +32,7 @@
         },
         {
           "pagina": "documentos.html#atas",
-          "rotulo": "Atas"
+          "rotulo": "Atas de Reuniões"
         },
         {
           "pagina": "documentos.html#manual-sbrc",
@@ -85,29 +85,37 @@
     {
       "id": "regimento",
       "titulo": "Regimento",
-      "descricao": "Normas de funcionamento da comissão.",
+      "descricao": "Normas de funcionamento da CE-RESD",
       "arquivos": []
     },
     {
       "id": "atas",
-      "titulo": "Atas",
-      "descricao": "Registros das reuniões. Há atas de reuniões conjuntas no <a href=\"http://www.larc.org.br/index.php/reunioes\">site do LARC</a>.",
+      "titulo": "Atas de Reuniões",
+      "descricao": "Registros das reuniões ordinárias da CE-RESD, geralmente realizadas em conjunto com as do LARC",
       "arquivos": []
     },
     {
       "id": "manual-sbrc",
       "titulo": "Manual de Organização do SBRC",
-      "descricao": "Orientações para as equipes organizadoras.",
+      "descricao": "Orientações para as equipes organizadoras",
       "arquivos": []
     },
     {
       "id": "identidade",
       "titulo": "Identidade Visual",
-      "descricao": "Logomarca e manual da marca.",
+      "descricao": "Logomarca e Manual de Identidade Visual da CE-RESD",
       "arquivos": [
         {
-          "nome": "Logomarca (PNG)",
+          "nome": "Logomarca da CE-RESD - versão colorida (PNG)",
           "endereco": "assets/logo-completa.png"
+        },
+        {
+          "nome": "Logomarca da CE-RESD - versão colorida (PDF)",
+          "endereco": "assets/logo-completa.pdf"
+        },
+        {
+          "nome": "Logomarca da CE-RESD - versão branca (PNG)",
+          "endereco": "assets/logo-branca.png"
         }
       ]
     }
