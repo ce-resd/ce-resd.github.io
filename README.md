@@ -7,9 +7,9 @@ Site da Comissão Especial de Redes de Computadores e Sistemas Distribuídos (SB
 ```text
 gerar.py              monta as páginas
 README.md             este guia
-.github/workflows/publicar.yml   publicação automática no GitHub Pages
+.github/workflows/publish.yml   publicação automática no GitHub Pages
 src/                  ONDE VOCÊ EDITA
-  conteudo.py         menu, notícias, documentos, pessoas e fotos
+  conteudo.json         menu, notícias, documentos, pessoas e fotos
   modelo.html         cabeçalho e rodapé de todas as páginas
   paginas/            texto de cada página
 site/                 O QUE É PUBLICADO
@@ -37,42 +37,54 @@ site/                 O QUE É PUBLICADO
 3. Abra `site/index.html` no navegador e confira.
 4. Publique o conteúdo de `site/`.
 
-Trocar um arquivo sem mudar o nome não exige o passo 2. Cadastrar uma foto ou um documento em `conteudo.py` exige.
+Trocar um arquivo sem mudar o nome não exige o passo 2. Cadastrar uma foto ou um documento em `conteudo.json` exige.
 
 ## 3. Tarefas comuns
 
+### Como editar o `conteudo.json`
+
+O arquivo tem estas partes:
+
+| Chave | O que contém |
+|---|---|
+| `menu` | itens do menu: `pagina`, `rotulo` e, se houver, `subitens` |
+| `noticias` | a mais recente primeiro; a página inicial mostra três |
+| `documentos` | blocos da página Documentos e seus `arquivos` |
+| `gestao_atual` | `periodo`, `coordenacao`, `instituicao` e `comite` |
+| `gestoes_anteriores` | da mais recente para a mais antiga |
+| `homenageados` | `ano` e `pessoas`, cada uma com `nome` e `detalhe` |
+| `fotos` | nome da pessoa e o arquivo da foto |
+
+Regras do formato JSON: textos entre aspas duplas; vírgula entre os itens, **mas não depois do último**; não há comentários. Aspas dentro de um texto levam barra: `\"assim\"` (ou use “aspas curvas”).
+
 ### Adicionar uma notícia
 
-Em `src/conteudo.py`, coloque o bloco no **início** da lista `NOTICIAS`:
+Cole no **início** da lista `noticias`, logo após o `[`:
 
-```python
-    {
-        "data": "2027-01-15",   # ano-mês-dia
-        "titulo": "Título da notícia",
-        "resumo": "Uma ou duas frases.",
-        "link": "https://endereco-da-noticia",
-    },
+```json
+{
+  "data": "2027-01-15",
+  "titulo": "Título da notícia",
+  "resumo": "Uma ou duas frases.",
+  "link": "https://endereco-da-noticia"
+},
 ```
 
-A página inicial mostra as três primeiras da lista.
+A data segue a ordem ano-mês-dia.
 
 ### Adicionar um documento
 
 1. Copie o PDF para `site/arquivos/`, com nome sem espaços nem acentos.
-2. Em `DOCUMENTOS`, preencha `arquivos` no item correspondente:
+2. Em `documentos`, preencha `arquivos` no item correspondente:
 
-```python
-"arquivos": [("Regimento (PDF)", "arquivos/regimento.pdf")],
-```
-
-Para várias atas, acrescente um par por arquivo:
-
-```python
+```json
 "arquivos": [
-    ("Ata de maio de 2026 (PDF)", "arquivos/ata-2026-05.pdf"),
-    ("Ata de maio de 2025 (PDF)", "arquivos/ata-2025-05.pdf"),
-],
+  { "nome": "Ata de maio de 2026 (PDF)", "endereco": "arquivos/ata-2026-05.pdf" },
+  { "nome": "Ata de maio de 2025 (PDF)", "endereco": "arquivos/ata-2025-05.pdf" }
+]
 ```
+
+Lista vazia (`[]`) mostra "Arquivo em breve".
 
 ### Atualizar o SBRC
 
@@ -81,53 +93,53 @@ Para várias atas, acrescente um par por arquivo:
 
 ### Atualizar a coordenação
 
-A página separa, em todas as gestões, a **Coordenação** e o **Comitê gestor**. Tudo é editado em `src/conteudo.py`.
+**Comitê da gestão atual:** preencha a lista `comite`:
 
-**Incluir o comitê da gestão atual:** preencha a lista `comite`:
-
-```python
-GESTAO_ATUAL = {
-    "periodo": "2025–2027",
-    "coordenacao": "Everton Cavalcante",
-    "instituicao": "UFRN",
-    "comite": ["Nome do primeiro membro", "Nome do segundo membro"],
-}
+```json
+"gestao_atual": {
+  "periodo": "2025–2027",
+  "coordenacao": "Everton Cavalcante",
+  "instituicao": "UFRN",
+  "comite": ["Nome do primeiro membro", "Nome do segundo membro"]
+},
 ```
 
-**Trocar a gestão:**
+**Troca de gestão:**
 
-1. Copie a gestão que está saindo para o **início** de `GESTOES_ANTERIORES`:
+1. Cole a gestão que está saindo no início de `gestoes_anteriores`:
 
-```python
-    {
-        "periodo": "2025–2027",
-        "coordenacao": "Nome de quem coordenou",
-        "comite": ["Nome", "Nome"],
-    },
+```json
+{
+  "periodo": "2025–2027",
+  "coordenacao": "Nome de quem coordenou",
+  "comite": ["Nome", "Nome"]
+},
 ```
 
-2. Atualize `GESTAO_ATUAL` com os novos dados.
+2. Atualize `gestao_atual`.
 3. Atualize o nome e o e-mail em `src/paginas/contato.html`.
 
 ### Adicionar uma homenagem
 
-Em `src/conteudo.py`, no início de `HOMENAGEADOS`:
+No início de `homenageados`:
 
-```python
-{"ano": "2027", "pessoas": [("Nome da pessoa", "Instituição")]},
+```json
+{ "ano": "2027", "pessoas": [{ "nome": "Nome da pessoa", "detalhe": "Instituição" }] },
 ```
 
 ### Adicionar uma foto
 
 1. Recorte a imagem em formato quadrado (cerca de 400 x 400 px).
 2. Salve em `site/fotos/`, com nome sem espaços nem acentos.
-3. Em `FOTOS`, no `src/conteudo.py`, acrescente:
+3. Preencha `fotos`, sem vírgula após a última linha:
 
-```python
-"Everton Cavalcante": "fotos/everton-cavalcante.jpg",
+```json
+"fotos": {
+  "Everton Cavalcante": "fotos/everton-cavalcante.jpg"
+}
 ```
 
-O nome deve ser idêntico ao das listas. Use fotos autorizadas pela própria pessoa (ou pela família, no caso de homenagem póstuma).
+O nome deve ser idêntico ao das listas. Use apenas fotos autorizadas pela pessoa (ou pela família, em homenagem póstuma).
 
 ### Criar uma página
 
@@ -152,7 +164,7 @@ O nome deve ser idêntico ao das listas. Use fotos autorizadas pela própria pes
 </section>
 ```
 
-2. Em `MENU`, acrescente `("nova.html", "Nova página", []),`.
+2. Em `menu`, acrescente `{ "pagina": "nova.html", "rotulo": "Nova página" }`, com vírgula entre os itens.
 
 Ao excluir uma página, apague-a em `src/paginas/`, em `site/` e no menu.
 
@@ -160,7 +172,7 @@ Ao excluir uma página, apague-a em `src/paginas/`, em `site/` e no menu.
 
 - Nas páginas de `src/`, o símbolo `$` é reservado. Para exibi-lo, escreva `$$`.
 - Não apague marcadores como `$documentos` ou `$menu`: é neles que o conteúdo é inserido.
-- Em `conteudo.py`, mantenha aspas, vírgulas e recuos. Se o comando falhar, a mensagem de erro indica o arquivo e, em geral, a linha.
+- Se o `conteudo.json` tiver erro de digitação, o comando informa a linha.
 - Guarde uma cópia do projeto antes de mudanças grandes.
 
 ## 5. Identidade visual
@@ -205,7 +217,7 @@ O site fica **público**. Na conta gratuita, o repositório também precisa ser 
 1. Crie uma conta em github.com e um repositório novo, por exemplo `ce-resd`, marcado como **Public**.
 2. Descompacte o zip.
 3. No repositório, use **Add file > Upload files** e arraste `gerar.py`, `README.md` e as pastas `src` e `site`. Confirme em **Commit changes**.
-4. A pasta `.github` é oculta e pode não ir no passo 3. Use **Add file > Create new file**, digite o nome `.github/workflows/publicar.yml`, cole o conteúdo do arquivo e confirme.
+4. A pasta `.github` é oculta e pode não ir no passo 3. Use **Add file > Create new file**, digite o nome `.github/workflows/publish.yml`, cole o conteúdo do arquivo e confirme.
 5. Vá em **Settings > Pages** e, em **Source**, escolha **GitHub Actions**.
 6. Vá em **Actions > Publicar site > Run workflow**.
 7. Ao terminar (marca verde), o endereço aparece em **Settings > Pages**, no formato `https://SEU-USUARIO.github.io/ce-resd/`.

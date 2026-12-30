@@ -1,0 +1,196 @@
+{
+  "menu": [
+    {
+      "pagina": "index.html",
+      "rotulo": "Início"
+    },
+    {
+      "pagina": "noticias.html",
+      "rotulo": "Notícias"
+    },
+    {
+      "pagina": "eventos.html",
+      "rotulo": "Eventos",
+      "subitens": [
+        {
+          "pagina": "eventos.html",
+          "rotulo": "Todos os eventos"
+        },
+        {
+          "pagina": "sbrc.html",
+          "rotulo": "SBRC"
+        }
+      ]
+    },
+    {
+      "pagina": "documentos.html",
+      "rotulo": "Documentos",
+      "subitens": [
+        {
+          "pagina": "documentos.html#regimento",
+          "rotulo": "Regimento"
+        },
+        {
+          "pagina": "documentos.html#atas",
+          "rotulo": "Atas"
+        },
+        {
+          "pagina": "documentos.html#manual-sbrc",
+          "rotulo": "Manual de Organização do SBRC"
+        },
+        {
+          "pagina": "documentos.html#identidade",
+          "rotulo": "Identidade Visual"
+        }
+      ]
+    },
+    {
+      "pagina": "homenagens.html",
+      "rotulo": "Homenagens"
+    },
+    {
+      "pagina": "coordenacao.html",
+      "rotulo": "Coordenação"
+    },
+    {
+      "pagina": "contato.html",
+      "rotulo": "Contato"
+    }
+  ],
+  "noticias": [
+    {
+      "data": "2026-05-26",
+      "titulo": "Prof. Edmundo Madeira recebe o Prêmio Destaque SBRC",
+      "resumo": "A entrega ocorreu na cerimônia de abertura do SBRC 2026, na Praia do Forte (BA).",
+      "link": "https://iconiot.ic.unicamp.br/2026/05/29/prof-edmundo-madeira-recebe-o-premio-destaque-sbrc/"
+    },
+    {
+      "data": "2026-05-25",
+      "titulo": "SBRC 2026 acontece na Praia do Forte (BA)",
+      "resumo": "A 44ª edição, de 25 a 29 de maio, teve como tema “Comunidade em Rede, Conexões que Iluminam o Futuro”.",
+      "link": "https://sol.sbc.org.br/index.php/sbrc/index"
+    }
+  ],
+  "documentos": [
+    {
+      "id": "regimento",
+      "titulo": "Regimento",
+      "descricao": "Normas de funcionamento da comissão.",
+      "arquivos": []
+    },
+    {
+      "id": "atas",
+      "titulo": "Atas",
+      "descricao": "Registros das reuniões. Há atas de reuniões conjuntas no <a href=\"http://www.larc.org.br/index.php/reunioes\">site do LARC</a>.",
+      "arquivos": []
+    },
+    {
+      "id": "manual-sbrc",
+      "titulo": "Manual de Organização do SBRC",
+      "descricao": "Orientações para as equipes organizadoras.",
+      "arquivos": []
+    },
+    {
+      "id": "identidade",
+      "titulo": "Identidade Visual",
+      "descricao": "Logomarca e manual da marca.",
+      "arquivos": [
+        {
+          "nome": "Logomarca (PNG)",
+          "endereco": "assets/logo-completa.png"
+        }
+      ]
+    }
+  ],
+  "gestao_atual": {
+    "periodo": "2025–2027",
+    "coordenacao": "Everton Cavalcante",
+    "instituicao": "UFRN",
+    "comite": []
+  },
+  "gestoes_anteriores": [
+    {
+      "periodo": "2023–2025",
+      "coordenacao": "Rossana Maria de Castro Andrade",
+      "comite": [
+        "Carlos Alberto Kamienski",
+        "Eduardo Coelho Cerqueira",
+        "Leandro Aparecido Villas",
+        "Flávia Coimbra Delicato"
+      ]
+    },
+    {
+      "periodo": "2021–2023",
+      "coordenacao": "Miguel Elias Mitre Campista",
+      "comite": [
+        "Alberto Egon Schaeffer Filho",
+        "Anelise Munaretto",
+        "Fábio Luciano Verdi",
+        "Marcelo Gonçalves Rubinstein"
+      ]
+    },
+    {
+      "periodo": "2019–2021",
+      "coordenacao": "Alberto Egon Schaeffer Filho",
+      "comite": [
+        "Antônio Abelém",
+        "Fabíola Greve",
+        "Luiz Fernando Bittencourt",
+        "Rossana Andrade"
+      ]
+    },
+    {
+      "periodo": "2017–2019",
+      "coordenacao": "Fabíola Greve",
+      "comite": [
+        "Antônio Loureiro",
+        "Marinho Barcellos",
+        "Edmundo Madeira",
+        "Michele Nogueira"
+      ]
+    }
+  ],
+  "homenageados": [
+    {
+      "ano": "2026",
+      "pessoas": [
+        {
+          "nome": "Edmundo Roberto Mauro Madeira",
+          "detalhe": "Unicamp"
+        }
+      ]
+    },
+    {
+      "ano": "2025",
+      "pessoas": [
+        {
+          "nome": "Elias Procópio Duarte Jr.",
+          "detalhe": "UFPR"
+        }
+      ]
+    },
+    {
+      "ano": "2024",
+      "pessoas": [
+        {
+          "nome": "Antônio Abelém",
+          "detalhe": "UFPA"
+        }
+      ]
+    },
+    {
+      "ano": "2023",
+      "pessoas": [
+        {
+          "nome": "Juergen Rochol",
+          "detalhe": "in memoriam"
+        },
+        {
+          "nome": "Rossana Maria de Castro Andrade",
+          "detalhe": ""
+        }
+      ]
+    }
+  ],
+  "fotos": {}
+}

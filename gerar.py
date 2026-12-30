@@ -5,11 +5,12 @@ Uso:  python3 gerar.py        (só precisa do Python 3.7+, sem bibliotecas extra
 
     src/modelo.html     cabeçalho e rodapé comuns a todas as páginas
     src/paginas/*.html  o conteúdo próprio de cada página
-    src/conteudo.py     menu, notícias, documentos, pessoas e fotos
+    src/conteudo.json   menu, notícias, documentos, pessoas e fotos
 
 Nas páginas, marcadores como $documentos são substituídos por blocos de HTML
 montados pelas funções abaixo (a lista completa está em main).
 """
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -17,17 +18,19 @@ from string import Template
 from textwrap import indent
 
 RAIZ = Path(__file__).parent
-sys.path.insert(0, str(RAIZ / "src"))  # permite importar src/conteudo.py
 
-from conteudo import (  # noqa: E402
-    DOCUMENTOS,
-    FOTOS,
-    GESTAO_ATUAL,
-    GESTOES_ANTERIORES,
-    HOMENAGEADOS,
-    MENU,
-    NOTICIAS,
-)
+
+def ler_conteudo():
+    """Lê src/conteudo.json. Se houver erro de digitação, diz em qual linha."""
+    arquivo = RAIZ / "src" / "conteudo.json"
+    try:
+        return json.loads(arquivo.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as erro:
+        sys.exit(f"Erro em src/conteudo.json, linha {erro.lineno}, coluna {erro.colno}: "
+                 "confira vírgulas, aspas e colchetes nessa linha e na anterior.")
+
+
+CONTEUDO = ler_conteudo()
 
 MESES = ("janeiro fevereiro março abril maio junho julho agosto "
          "setembro outubro novembro dezembro").split()
@@ -66,8 +69,10 @@ def marca_pagina_atual(link, pagina_atual):
 
 def montar_menu(pagina_atual):
     itens = []
-    for numero, (link, rotulo, subitens) in enumerate(MENU):
-        paginas_do_item = [link] + [sub_link for sub_link, _ in subitens]
+    for numero, item in enumerate(CONTEUDO["menu"]):
+        link, rotulo = item["pagina"], item["rotulo"]
+        subitens = item.get("subitens", [])
+        paginas_do_item = [link] + [sub["pagina"] for sub in subitens]
         classe = ' class="ativo"' if pagina_atual in paginas_do_item else ""
 
         if not subitens:
@@ -76,9 +81,9 @@ def montar_menu(pagina_atual):
             continue
 
         links = [
-            f'<li><a href="{sub_link}"{marca_pagina_atual(sub_link, pagina_atual)}>'
-            f'{sub_rotulo}</a></li>'
-            for sub_link, sub_rotulo in subitens
+            f'<li><a href="{sub["pagina"]}"{marca_pagina_atual(sub["pagina"], pagina_atual)}>'
+            f'{sub["rotulo"]}</a></li>'
+            for sub in subitens
         ]
         botao = (f'<button type="button" aria-expanded="false" '
                  f'aria-controls="submenu-{numero}">{rotulo}</button>')
@@ -106,10 +111,10 @@ def montar_noticias(noticias):
 
 def montar_documentos():
     blocos = []
-    for documento in DOCUMENTOS:
+    for documento in CONTEUDO["documentos"]:
         itens = [f'<p>{documento["descricao"]}</p>']
-        for nome, endereco in documento["arquivos"]:
-            itens.append(f'<p><a href="{endereco}">{nome}</a></p>')
+        for arquivo in documento["arquivos"]:
+            itens.append(f'<p><a href="{arquivo["endereco"]}">{arquivo["nome"]}</a></p>')
         if not documento["arquivos"]:
             itens.append('<p class="selo">Arquivo em breve</p>')
 
@@ -129,7 +134,7 @@ def iniciais(nome):
 
 def montar_pessoa(nome, detalhe=""):
     """Foto (ou iniciais, se não houver foto) ao lado do nome."""
-    foto = FOTOS.get(nome)
+    foto = CONTEUDO["fotos"].get(nome)
     if foto and not (RAIZ / "site" / foto).is_file():
         print(f"Aviso: foto não encontrada para {nome}: site/{foto}")
         foto = None
@@ -167,24 +172,24 @@ def montar_equipe(gestao):
 
 
 def montar_gestao_atual():
-    titulo = f'<h2>Gestão {GESTAO_ATUAL["periodo"]}</h2>'
-    return "\n".join([titulo] + montar_equipe(GESTAO_ATUAL))
+    titulo = f'<h2>Gestão {CONTEUDO["gestao_atual"]["periodo"]}</h2>'
+    return "\n".join([titulo] + montar_equipe(CONTEUDO["gestao_atual"]))
 
 
 def montar_gestoes_anteriores():
     blocos = [
         bloco_expansivel(gestao["periodo"], montar_equipe(gestao),
                          aberto=(posicao == 0))  # só a mais recente começa aberta
-        for posicao, gestao in enumerate(GESTOES_ANTERIORES)
+        for posicao, gestao in enumerate(CONTEUDO["gestoes_anteriores"])
     ]
     return "\n".join(blocos)
 
 
 def montar_homenagens():
-    anos = [
-        envolver("<li>", [f'<h3>{edicao["ano"]}</h3>', montar_pessoas(edicao["pessoas"])], "</li>")
-        for edicao in HOMENAGEADOS
-    ]
+    anos = []
+    for edicao in CONTEUDO["homenageados"]:
+        pessoas = [(pessoa["nome"], pessoa["detalhe"]) for pessoa in edicao["pessoas"]]
+        anos.append(envolver("<li>", [f'<h3>{edicao["ano"]}</h3>', montar_pessoas(pessoas)], "</li>"))
     return envolver('<ol class="linha-do-tempo" reversed>', anos, "</ol>")
 
 
@@ -205,8 +210,8 @@ def main():
 
     # Marcadores que podem ser usados em qualquer página de src/paginas/
     blocos = {
-        "ultimas_noticias": montar_noticias(NOTICIAS[:3]),
-        "todas_noticias": montar_noticias(NOTICIAS),
+        "ultimas_noticias": montar_noticias(CONTEUDO["noticias"][:3]),
+        "todas_noticias": montar_noticias(CONTEUDO["noticias"]),
         "documentos": montar_documentos(),
         "gestao_atual": montar_gestao_atual(),
         "gestoes_anteriores": montar_gestoes_anteriores(),
