@@ -299,6 +299,7 @@ section {
   padding: 1.75rem;
   background: var(--claro);
   border-left: 6px solid var(--ciano);
+  margin-top: -3.0rem;
 }
 
 .destaque h2,

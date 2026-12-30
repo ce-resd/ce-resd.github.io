@@ -59,9 +59,15 @@
   ],
   "noticias": [
     {
+      "data": "2026-12-01",
+      "titulo": "Chamada de Trabalhos da Trilha Principal do SBRC 2027",
+      "resumo": "Prazo para submissão de artigos até 18 de janeiro de 2027.",
+      "link": "https://sbrc.sbc.org.br/2027/index.php/trilha-principal/"
+    },
+    {
       "data": "2026-05-26",
-      "titulo": "Prof. Edmundo Madeira recebe o Prêmio Destaque SBRC",
-      "resumo": "A entrega ocorreu na cerimônia de abertura do SBRC 2026, na Praia do Forte (BA).",
+      "titulo": "Prof. Edmundo Madeira recebe o Prêmio Destaque SBRC de 2026",
+      "resumo": "A entrega ocorreu na cerimônia de abertura do SBRC 2026, na Praia do Forte, na Bahia.",
       "link": "https://iconiot.ic.unicamp.br/2026/05/29/prof-edmundo-madeira-recebe-o-premio-destaque-sbrc/"
     },
     {
