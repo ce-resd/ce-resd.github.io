@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SBRC | CE-RESD / SBC</title>
+  <meta name="description" content="Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos.">
+  <link rel="icon" href="assets/icone.png">
+  <link rel="stylesheet" href="assets/estilo.css">
+  <script src="assets/menu.js" defer></script>
+  <script src="assets/documentos.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho: logomarca e menu principal -->
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="index.html">
+        <img src="assets/logo-topo.png" width="943" height="661" alt="CE-RESD: página inicial">
+      </a>
+      <button type="button" class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="noticias.html">Notícias</a></li>
+          <li class="ativo">
+            <button type="button" aria-expanded="false" aria-controls="submenu-2">Eventos</button>
+            <ul id="submenu-2" class="submenu">
+              <li><a href="eventos.html">Todos os eventos</a></li>
+              <li><a href="sbrc.html" aria-current="page">SBRC</a></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="submenu-3">Documentos</button>
+            <ul id="submenu-3" class="submenu">
+              <li><a href="documentos.html#regimento">Regimento</a></li>
+              <li><a href="documentos.html#atas">Atas</a></li>
+              <li><a href="documentos.html#manual-sbrc">Manual de Organização do SBRC</a></li>
+              <li><a href="documentos.html#identidade">Identidade Visual</a></li>
+            </ul>
+          </li>
+          <li><a href="homenagens.html">Homenagens</a></li>
+          <li><a href="coordenacao.html">Coordenação</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo da página (vem de src/paginas/) -->
+  <main id="conteudo" tabindex="-1">
+    <div class="faixa">
+      <div class="container">
+        <h1>SBRC</h1>
+        <p>Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <h2>Sobre o simpósio</h2>
+        <p>O SBRC é um evento anual da SBC e do Laboratório Nacional de Redes de Computadores (LARC).
+           Reúne as comunidades acadêmica e empresarial em sessões técnicas, minicursos, painéis,
+           workshops, salão de ferramentas, palestras e tutoriais.</p>
+      </div>
+    </section>
+
+    <section class="fundo-claro">
+      <div class="container">
+        <h2>Edições recentes e futuras</h2>
+        <table class="tabela-edicoes">
+          <thead>
+            <tr>
+              <th scope="col">Edição</th>
+              <th scope="col">Data</th>
+              <th scope="col">Local</th>
+              <th scope="col">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">SBRC 2027 (45º)</th>
+              <td>17 a 21 de maio de 2027</td>
+              <td>Foz do Iguaçu (PR)</td>
+              <td><a href="https://sbrc.sbc.org.br/2027">Site do SBRC 2027</a></td>
+            </tr>
+            <tr>
+              <th scope="row">SBRC 2026 (44º)</th>
+              <td>25 a 29 de maio de 2026</td>
+              <td>Praia do Forte (BA)</td>
+              <td><a href="https://sol.sbc.org.br/index.php/sbrc/index">Anais</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="container">
+      <img src="assets/logo-branca.png" width="944" height="853" loading="lazy"
+           alt="CE-RESD, Comissão Especial de Redes de Computadores e Sistemas Distribuídos, Sociedade Brasileira de Computação">
+      <ul>
+        <li><a href="https://www.sbc.org.br">Portal da SBC</a></li>
+        <li><a href="https://sol.sbc.org.br/index.php/sbrc/index">Anais do SBRC (SOL)</a></li>
+        <li><a href="http://www.larc.org.br">LARC</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- VLibras: tradutor para Libras do governo federal -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+  <script src="assets/vlibras.js" defer></script>
+</body>
+</html>

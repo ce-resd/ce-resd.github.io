@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homenagens | CE-RESD / SBC</title>
+  <meta name="description" content="Prêmio Destaque SBRC Prof. Otto Carlos Muniz Bandeira Duarte.">
+  <link rel="icon" href="assets/icone.png">
+  <link rel="stylesheet" href="assets/estilo.css">
+  <script src="assets/menu.js" defer></script>
+  <script src="assets/documentos.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho: logomarca e menu principal -->
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="index.html">
+        <img src="assets/logo-topo.png" width="943" height="661" alt="CE-RESD: página inicial">
+      </a>
+      <button type="button" class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="noticias.html">Notícias</a></li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="submenu-2">Eventos</button>
+            <ul id="submenu-2" class="submenu">
+              <li><a href="eventos.html">Todos os eventos</a></li>
+              <li><a href="sbrc.html">SBRC</a></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="submenu-3">Documentos</button>
+            <ul id="submenu-3" class="submenu">
+              <li><a href="documentos.html#regimento">Regimento</a></li>
+              <li><a href="documentos.html#atas">Atas</a></li>
+              <li><a href="documentos.html#manual-sbrc">Manual de Organização do SBRC</a></li>
+              <li><a href="documentos.html#identidade">Identidade Visual</a></li>
+            </ul>
+          </li>
+          <li class="ativo"><a href="homenagens.html" aria-current="page">Homenagens</a></li>
+          <li><a href="coordenacao.html">Coordenação</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo da página (vem de src/paginas/) -->
+  <main id="conteudo" tabindex="-1">
+    <div class="faixa">
+      <div class="container">
+        <h1>Homenagens</h1>
+        <p>Pessoas que marcaram a comunidade.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <h2>Prêmio Destaque SBRC Prof. Otto Carlos Muniz Bandeira Duarte</h2>
+        <p>Criado em 2012, nos 30 anos do SBRC, o prêmio reconhece trajetórias marcadas por
+           contribuições científicas, engajamento no SBRC ou serviços prestados à comunidade
+           brasileira de redes e sistemas distribuídos. Recebeu o nome atual em 2022.</p>
+
+        <!-- A lista e as fotos são editadas em src/conteudo.py -->
+        <ol class="linha-do-tempo" reversed>
+      <li>
+        <h3>2026</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><span class="foto" aria-hidden="true">EM</span><span><strong>Edmundo Roberto Mauro Madeira</strong><small>Unicamp</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2025</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><span class="foto" aria-hidden="true">ED</span><span><strong>Elias Procópio Duarte Jr.</strong><small>UFPR</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2024</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><span class="foto" aria-hidden="true">AA</span><span><strong>Antônio Abelém</strong><small>UFPA</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2023</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><span class="foto" aria-hidden="true">JR</span><span><strong>Juergen Rochol</strong><small>in memoriam</small></span></li>
+          <li class="pessoa"><span class="foto" aria-hidden="true">RA</span><span><strong>Rossana Maria de Castro Andrade</strong></span></li>
+        </ul>
+      </li>
+    </ol>
+        <p>A relação das edições anteriores será publicada em breve.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="container">
+      <img src="assets/logo-branca.png" width="944" height="853" loading="lazy"
+           alt="CE-RESD, Comissão Especial de Redes de Computadores e Sistemas Distribuídos, Sociedade Brasileira de Computação">
+      <ul>
+        <li><a href="https://www.sbc.org.br">Portal da SBC</a></li>
+        <li><a href="https://sol.sbc.org.br/index.php/sbrc/index">Anais do SBRC (SOL)</a></li>
+        <li><a href="http://www.larc.org.br">LARC</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- VLibras: tradutor para Libras do governo federal -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+  <script src="assets/vlibras.js" defer></script>
+</body>
+</html>

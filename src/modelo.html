@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$titulo | CE-RESD / SBC</title>
+  <meta name="description" content="$descricao">
+  <link rel="icon" href="assets/icone.png">
+  <link rel="stylesheet" href="assets/estilo.css">
+  <script src="assets/menu.js" defer></script>
+  <script src="assets/documentos.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho: logomarca e menu principal -->
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="index.html">
+        <img src="assets/logo-topo.png" width="943" height="661" alt="CE-RESD: página inicial">
+      </a>
+      <button type="button" class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+$menu
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo da página (vem de src/paginas/) -->
+  <main id="conteudo" tabindex="-1">
+$conteudo
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="container">
+      <img src="assets/logo-branca.png" width="944" height="853" loading="lazy"
+           alt="CE-RESD, Comissão Especial de Redes de Computadores e Sistemas Distribuídos, Sociedade Brasileira de Computação">
+      <ul>
+        <li><a href="https://www.sbc.org.br">Portal da SBC</a></li>
+        <li><a href="https://sol.sbc.org.br/index.php/sbrc/index">Anais do SBRC (SOL)</a></li>
+        <li><a href="http://www.larc.org.br">LARC</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- VLibras: tradutor para Libras do governo federal -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+  <script src="assets/vlibras.js" defer></script>
+</body>
+</html>

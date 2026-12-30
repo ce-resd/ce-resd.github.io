@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos | CE-RESD / SBC</title>
+  <meta name="description" content="Eventos ligados à CE-RESD.">
+  <link rel="icon" href="assets/icone.png">
+  <link rel="stylesheet" href="assets/estilo.css">
+  <script src="assets/menu.js" defer></script>
+  <script src="assets/documentos.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho: logomarca e menu principal -->
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="index.html">
+        <img src="assets/logo-topo.png" width="943" height="661" alt="CE-RESD: página inicial">
+      </a>
+      <button type="button" class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="noticias.html">Notícias</a></li>
+          <li class="ativo">
+            <button type="button" aria-expanded="false" aria-controls="submenu-2">Eventos</button>
+            <ul id="submenu-2" class="submenu">
+              <li><a href="eventos.html" aria-current="page">Todos os eventos</a></li>
+              <li><a href="sbrc.html">SBRC</a></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="submenu-3">Documentos</button>
+            <ul id="submenu-3" class="submenu">
+              <li><a href="documentos.html#regimento">Regimento</a></li>
+              <li><a href="documentos.html#atas">Atas</a></li>
+              <li><a href="documentos.html#manual-sbrc">Manual de Organização do SBRC</a></li>
+              <li><a href="documentos.html#identidade">Identidade Visual</a></li>
+            </ul>
+          </li>
+          <li><a href="homenagens.html">Homenagens</a></li>
+          <li><a href="coordenacao.html">Coordenação</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo da página (vem de src/paginas/) -->
+  <main id="conteudo" tabindex="-1">
+    <div class="faixa">
+      <div class="container">
+        <h1>Eventos</h1>
+        <p>Encontros organizados ou apoiados pela comissão.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <h2>Eventos da comunidade</h2>
+        <ul class="cartoes">
+          <li>
+            <article>
+              <h3><a href="sbrc.html">SBRC</a></h3>
+              <p>Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos, o principal
+                 evento da área no país.</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <h3>ERRC</h3>
+              <p>Escola Regional de Redes de Computadores, também realizada pela CE-RESD.</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <h3><a href="https://sol.sbc.org.br/index.php/wscdc/about/editorialTeam">WSCDC</a></h3>
+              <p>Workshop de Segurança Cibernética em Dispositivos Conectados.</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="container">
+      <img src="assets/logo-branca.png" width="944" height="853" loading="lazy"
+           alt="CE-RESD, Comissão Especial de Redes de Computadores e Sistemas Distribuídos, Sociedade Brasileira de Computação">
+      <ul>
+        <li><a href="https://www.sbc.org.br">Portal da SBC</a></li>
+        <li><a href="https://sol.sbc.org.br/index.php/sbrc/index">Anais do SBRC (SOL)</a></li>
+        <li><a href="http://www.larc.org.br">LARC</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- VLibras: tradutor para Libras do governo federal -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+  <script src="assets/vlibras.js" defer></script>
+</body>
+</html>
