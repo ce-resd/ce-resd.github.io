@@ -35,8 +35,8 @@
 /* 2. Cores ----------------------------------------------------------------- */
 
 :root {
-  --azul: #003B8E;
-  --ciano: #00B4D8;     /* pouco contraste sobre branco: usar só em detalhes */
+  --azul: #00337F;
+  --ciano: #00A3C9;     /* pouco contraste sobre branco: usar só em detalhes */
   --grafite: #4A4A4A;
   --claro: #F4F7FB;
   --borda: #D9E1EE;
