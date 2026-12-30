@@ -24,7 +24,72 @@ site/
 README.md                    este guia
 ```
 
-O script combina `src/modelo.html`, `src/paginas/*.html` e `src/conteudo.json`. Os arquivos HTML gerados em `site/` são sobrescritos ou removidos automaticamente pela próxima execução do script.
+## Como as páginas são geradas
+
+Nenhuma página HTML é escrita por inteiro à mão. O script `gerar-paginas.py` monta cada uma a partir de três partes:
+
+| Parte | Responde a | O que contém |
+|---|---|---|
+| `src/modelo.html` | O que é igual em todas as páginas? | cabeçalho, menu e rodapé |
+| `src/paginas/*.html` | O que é próprio de cada página? | título, textos e a posição dos blocos |
+| `src/conteudo.json` | Quais são os dados que mudam? | menu, notícias, documentos e pessoas |
+
+```mermaid
+flowchart TD
+    M["src/modelo.html<br>moldura comum"] --> S(["gerar-paginas.py"])
+    P["src/paginas/noticias.html<br>conteúdo da página"] --> S
+    C["src/conteudo.json<br>dados"] --> S
+    S --> H["site/noticias.html<br>página pronta"]
+```
+
+### Marcadores
+
+Um marcador, iniciado por `$`, indica onde o script deve inserir algo.
+
+No `modelo.html`:
+
+| Marcador | É substituído por |
+|---|---|
+| `$titulo`, `$descricao` | dados do comentário no início de cada página |
+| `$menu` | menu montado a partir do `conteudo.json` |
+| `$conteudo` | restante do arquivo da página |
+
+Nas páginas de `src/paginas/`:
+
+| Marcador | É substituído por |
+|---|---|
+| `$ultimas_noticias` | as três primeiras notícias |
+| `$todas_noticias` | todas as notícias |
+| `$documentos` | blocos de documentos |
+| `$gestao_atual` | coordenação e comitê gestor atuais |
+| `$gestoes_anteriores` | gestões passadas |
+| `$homenageados` | homenagens por ano |
+
+### Exemplo
+
+A página `src/paginas/noticias.html` contém, de forma resumida:
+
+```html
+<!--
+  titulo: Notícias
+  descricao: Notícias da CE-RESD.
+-->
+<h2>Publicações recentes</h2>
+$todas_noticias
+```
+
+O script então:
+
+1. lê `titulo` e `descricao` no comentário inicial;
+2. troca `$todas_noticias` pelas notícias do `conteudo.json`;
+3. encaixa o resultado no lugar de `$conteudo`, no `modelo.html`;
+4. grava a página pronta em `site/noticias.html`.
+
+### O que acontece com a pasta `site/`
+
+- Os arquivos `.html` são sobrescritos a cada execução. Não os edite.
+- Um `.html` sem arquivo de mesmo nome em `src/paginas/` é **apagado**.
+- As pastas `assets/`, `arquivos/` e `fotos/` não são alteradas pelo script.
 
 ## Pré-requisitos
 
@@ -114,7 +179,7 @@ Uma lista vazia (`[]`) faz o documento aparecer com o selo “Arquivo em breve�
 ### Atualizar o SBRC
 
 - Em `src/paginas/index.html`, atualize o bloco “Destaque” para o destaque da edição atual.
-- Em `src/paginas/sbrc.html`, adicione uma nova linha `<tr>` no topo da tabela de edições anteriores.
+- Em `src/paginas/sbrc.html`, adicione uma nova linha `<tr>` no topo da tabela de edições anteriores, com a edição (por exemplo, `44º SBRC`), a data (por exemplo, `25 a 29 de maio de 2026`), o local e o site.
 - Confirme os nomes, datas, cidade e endereço do evento antes da publicação.
 
 ### Atualizar a coordenação
