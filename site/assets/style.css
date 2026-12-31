@@ -434,15 +434,16 @@ section {
   table-layout: fixed;
 }
 
-/* Larguras fixas para alinhar as colunas entre as tabelas */
-.tabela-edicoes thead th:nth-child(1) { width: 17%; }
-.tabela-edicoes thead th:nth-child(2) { width: 34%; }
-.tabela-edicoes thead th:nth-child(3) { width: 33%; }
-.tabela-edicoes thead th:nth-child(4) { width: 16%; }
+/* Larguras para alinhar as colunas entre as tabelas.
+   A última coluna ocupa o espaço que sobrar. */
+.tabela-edicoes thead th:nth-child(1) { width: 13%; }
+.tabela-edicoes thead th:nth-child(2) { width: 27%; }
+.tabela-edicoes thead th:nth-child(3) { width: 28%; }
+.tabela-edicoes thead th:nth-child(4):not(:last-child) { width: 13%; }
 
 .tabela-edicoes th,
 .tabela-edicoes td {
-  padding: .75rem 1.5rem;
+  padding: .75rem 1rem;
   text-align: left;
   border-bottom: 1px solid var(--borda);
 }
@@ -464,6 +465,12 @@ section {
 
 .linha-do-tempo h3 {
   margin: 0 0 1.25rem;
+}
+
+@media (max-width: 64rem) {
+  .tabela-edicoes { font-size: .9rem; }
+  .tabela-edicoes th,
+  .tabela-edicoes td { padding: .6rem .5rem; }
 }
 
 /* Pessoas: foto (ou iniciais) e nome */
