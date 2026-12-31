@@ -91,8 +91,8 @@ O *script* então:
 O que acontece com a pasta `site/`:
 
 - Os arquivos `.html` são sobrescritos a cada execução do *script* e **não devem ser editados manualmente**.
-- Arquivos `.html` sem arquivos correspondentes na pasta `src/paginas/` são apagados.
-- O *script* não altera as pastas `assets/`, `arquivos/` e `fotos/`.
+- Arquivos `.html` sem arquivos correspondentes na pasta [`src/paginas/`](src/paginas/) são apagados.
+- O *script* não altera as pastas [`assets/`](site/assets), [`arquivos/`](site/arquivos) e [`fotos/`](site/fotos).
 
 ## Pré-requisitos
 
@@ -110,7 +110,7 @@ Depois, abra o arquivo [`site/index.html`](site/index.html) no navegador.
 
 Atualizações simples em HTML ou CSS podem ser vistas diretamente no navegador após abrir o arquivo. Por outro lado, alterações no conteúdo proveniente do arquivo [`conteudo.json`](src/conteudo.json) ou a criação ou exclusão de uma página exigem executar o *script* novamente.
 
-## Estrutura do arquivo [`src/conteudo.json`](src/conteudo.json)
+## Estrutura do arquivo [`conteudo.json`](src/conteudo.json)
 
 | Chave | Conteúdo |
 | :---- | :------- |
@@ -133,7 +133,7 @@ Se houver erro de sintaxe ou data inválida, o *script* informa o problema no te
 
 ### Para adicionar uma notícia
 
-Insira o novo objeto no início da lista `noticias`, logo após o `[`. Por exemplo:
+Insira o novo objeto no início da lista `noticias`, logo após `[`. Por exemplo:
 
 ```json
 {
@@ -150,7 +150,7 @@ A página inicial mostra automaticamente as três notícias mais recentes, enqua
 
 ### Para adicionar um documento
 
-1. Copie o arquivo para a pasta `site/arquivos/`.
+1. Copie o arquivo para a pasta [`site/arquivos/`](site/arquivos/).
 2. Use um nome de arquivo curto, sem espaços ou acentos.
 3. Adicione o documento à lista `arquivos` do bloco correspondente em [`conteudo.json`](src/conteudo.json). Por exemplo:
 
@@ -175,7 +175,7 @@ Cada arquivo recebe automaticamente um ícone do [*Bootstrap Icons*](https://ico
 
 - No arquivo [`src/paginas/index.html`](src/paginas/index.html), atualize o bloco "Destaque" com o destaque da edição atual.
 - Em [`src/paginas/sbrc.html`](src/paginas/sbrc.html), adicione uma nova linha `<tr>` no topo da tabela da edição atual com a edição (por exemplo, `45º SBRC`), a data (por exemplo, `17 a 21 de maio de 2027`), o local e o *link* para o site do evento.
-- Em [`src/paginas/sbrc.html`](src/paginas/sbrc.html), adicione uma nova linha `<tr>` no topo da tabela de edições anteriores com a última edição passada (por exemplo, `44º SBRC`), a data (por exemplo, `25 a 29 de maio de 2026`), o local e os *links* para o site e para o volume dos anais.
+- Em [`src/paginas/sbrc.html`](src/paginas/sbrc.html), adicione uma nova linha `<tr>` no topo da tabela de edições anteriores com a última edição realizada (por exemplo, `44º SBRC`), a data (por exemplo, `25 a 29 de maio de 2026`), o local e os *links* para o site e para o volume dos anais.
 - Confirme todas as informações do evento antes de publicar.
 
 ### Para atualizar a Coordenação
@@ -234,7 +234,7 @@ Use `detalhe` vazio (`""`) quando não houver instituição ou outra informaçã
 ### Para adicionar uma foto
 
 1. Recorte a imagem em formato quadrado, de aproximadamente 400 × 400 pixels.
-2. Salve o arquivo na pasta `site/fotos/` com um nome sem espaços ou acentos.
+2. Salve o arquivo na pasta [`site/fotos/`](site/fotos/) com um nome sem espaços ou acentos.
 3. Adicione o arquivo à lista `fotos` no arquivo [`conteudo.json`](src/conteudo.json):
 
 ```json
@@ -245,7 +245,7 @@ Use `detalhe` vazio (`""`) quando não houver instituição ou outra informaçã
 
 O nome da chave deve ser **idêntico** ao usado nas listas de Coordenação, Comitê Gestor ou homenageados.
 
-O *script* verifica se o arquivo existe em `site/fotos/`. Se não encontrar uma foto cadastrada, usa automaticamente as iniciais do nome.
+O *script* verifica se o arquivo existe na pasta [`site/fotos/`](site/fotos). Se não encontrar uma foto cadastrada, ele usa automaticamente as iniciais do nome.
 
 ## Para criar uma página
 
@@ -272,7 +272,7 @@ O *script* verifica se o arquivo existe em `site/fotos/`. Se não encontrar uma 
 
 O cabeçalho entre `<!--` e `-->` é obrigatório e deve conter `titulo` e `descricao`.
 
-2. Acrescente a nova página ao menu no arquivo [conteudo.json](`src/conteudo.json`):
+2. Acrescente a nova página ao menu no arquivo [`conteudo.json`](`src/conteudo.json`):
 
 ```json
 {
@@ -285,16 +285,16 @@ O cabeçalho entre `<!--` e `-->` é obrigatório e deve conter `titulo` e `desc
 
 Para excluir uma página:
 
-1. remova o arquivo da pasta `src/paginas/`;
+1. remova o arquivo da pasta [`src/paginas/`](src/paginas);
 2. remova a entrada correspondente no menu no arquivo [`conteudo.json`](src/conteudo.json);
 3. execute novamente o *script* para remover automaticamente a página antiga correspondente de `site/`.
 
 ## Cuidados gerais
 
 - Não edite diretamente os arquivos HTML em `site/`, pois o *script* os gera novamente a cada execução.
-- Não altere os marcadores existentes sem conferir em `src/paginas/` onde são usados.
+- Não altere os marcadores existentes sem verificar onde são usados em `src/paginas/`.
 - Não faça *commits* de arquivos internos sem autorização.
-- Antes de grandes alterações, faça uma cópia do projeto.
+- Antes de grandes alterações, faça um *backup* do projeto.
 
 ## Identidade visual
 
@@ -304,13 +304,13 @@ Para excluir uma página:
 | Ciano tecnológico | `#00A3C9` | Detalhes; não usar em texto sobre branco |
 | Cinza grafite | `#4A4A4A` | Texto |
 
-As cores estão definidas no início do arquivo [style.css](`site/assets/style.css`). Siga estritamente as instruções do Manual de Identidade Visual da CE-RESD.
+As cores estão definidas no início do arquivo [`style.css`](`site/assets/style.css`). Siga estritamente as instruções do Manual de Identidade Visual da CE-RESD.
 
 ## Publicação no GitHub Pages
 
-A versão de homologação do site da CE-RESD está publicada no GitHub Pages para fins de testes e validação. O arquivo [`.github/workflows/publish.yml`](.github/workflows/publish.yml) publica automaticamente o diretório `site/` do repositório sempre que houver alterações na *branch* `main`.
+A versão de homologação do site da CE-RESD está publicada no GitHub Pages para testes e validação. O arquivo [`.github/workflows/publish.yml`](.github/workflows/publish.yml) publica automaticamente o diretório `site/` do repositório sempre que houver alterações na *branch* `main`.
 
-Para atualizar o site, edite os arquivos na pasta `src/` e confirme as alterações com um *commit* na *branch* `main`. A publicação é automática: o *workflow* executa `python3 gerar-paginas.py` antes de publicar. Assim, não é necessário enviar ou atualizar manualmente o conteúdo da pasta `site/` para publicar no GitHub Pages. Se a execução mostrar um `X` vermelho em **Actions**, abra-a para ler o erro. A versão publicada anteriormente continua disponível.
+Para atualizar o site, edite os arquivos na pasta `src/` e confirme as alterações com um *commit* na *branch* `main`. A publicação é automática: o *workflow* executa o comando `python3 gerar-paginas.py` antes de publicar. Assim, não é necessário enviar ou atualizar manualmente o conteúdo da pasta `site/` para publicar no GitHub Pages. Se a execução mostrar um `X` vermelho em **Actions**, abra-a para ler o erro. A versão publicada anteriormente continua disponível.
 
 ## Publicação da versão oficial no site da SBC
 
