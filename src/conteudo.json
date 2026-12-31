@@ -124,7 +124,8 @@
       "titulo": "Identidade Visual",
       "descricao": "Logomarca e Manual de Identidade Visual da CE-RESD",
       "arquivos": [
-        { "nome": "Arquivos de marca da CE-RESD", "endereco": "arquivos/ceresd-marca.zip" }
+        { "nome": "Arquivos de marca da CE-RESD", "endereco": "arquivos/ceresd-marca.zip" },
+        { "nome": "Manual de Identidade Visual", "endereco": "arquivos/ceresd-manual-identidade.pdf" }
       ]
     }
   ],
