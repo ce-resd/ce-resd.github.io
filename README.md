@@ -145,7 +145,9 @@ Insira o novo objeto no início da lista `noticias`, logo após o `[`. Por exemp
 },
 ```
 
-Use o formato `AAAA-MM-DD` para a data`. A página inicial mostra automaticamente as três notícias mais recentes, enquanto a página Notícias mostra todas.
+Use o formato `yyyy-MM-dd` para o atributo `data`; ele será automaticamente convertido para o formato de dia, mês e ano em português. 
+
+A página inicial mostra automaticamente as três notícias mais recentes, enquanto a página Notícias mostra todas.
 
 ### Para adicionar um documento
 
