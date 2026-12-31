@@ -14,7 +14,6 @@ O site é estático e usa apenas HTML, CSS e JavaScript, sem banco de dados ou p
 │   ├── arquivos/                    Arquivos PDF para download
 │   ├── fotos/                       Fotos de pessoas
 │   ├── assets/                      Arquivos CSS, JavaScript, fontes e imagens
-│       ├── rede.js                  Anima a rede da página inicial
 ├── src/
 │   ├── conteudo.json                Conteúdo de menu e das demais páginas
 │   ├── modelo.html                  Estrutura de cabeçalho, menu e rodapé comuns às páginas (HTML)
