@@ -1,1 +1,0 @@
-Coloque aqui as fotos (quadradas, cerca de 400x400 px). Depois cadastre cada uma em src/conteudo.py.
