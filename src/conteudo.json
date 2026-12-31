@@ -63,21 +63,27 @@
   ],
   "noticias": [
     {
-      "data": "2026-12-01",
-      "titulo": "Chamada de Trabalhos da Trilha Principal do SBRC 2027",
-      "resumo": "Prazo para submissão de artigos até 18 de janeiro de 2027.",
+      "data": "2026-12-31",
+      "titulo": "CE-RESD publica Manual de Identidade Visual",
+      "resumo": "Documento estabelece diretrizes para a aplicação e a padronização da identidade visual da CE-RESD.",
+      "link": "arquivos/manual-identidade-visual.pdf"
+    },
+    {
+      "data": "2026-09-09",
+      "titulo": "Divulgada a Chamada de Trabalhos para a Trilha Principal do SBRC 2027",
+      "resumo": "Submissões de artigos podem ser realizadas até 18 de janeiro de 2027.",
       "link": "https://sbrc.sbc.org.br/2027/index.php/trilha-principal/"
     },
     {
       "data": "2026-05-26",
       "titulo": "Prof. Edmundo Madeira recebe o Prêmio Destaque SBRC de 2026",
-      "resumo": "A entrega ocorreu na cerimônia de abertura do SBRC 2026, na Praia do Forte, na Bahia.",
+      "resumo": "Premiação foi entregue durante a cerimônia de abertura do SBRC 2026, na Praia do Forte, na Bahia.",
       "link": "https://iconiot.ic.unicamp.br/2026/05/29/prof-edmundo-madeira-recebe-o-premio-destaque-sbrc/"
     },
     {
       "data": "2026-05-25",
-      "titulo": "SBRC 2026 acontece na Praia do Forte, na Bahia",
-      "resumo": "A 44ª edição do SBRC, realizada de 25 a 29 de maio de 2026, teve como tema \"Comunidade em Rede, Conexões que Iluminam o Futuro\".",
+      "titulo": "SBRC 2026 é realizado na Praia do Forte, na Bahia",
+      "resumo": "Em sua 44ª edição, realizada de 25 a 29 de maio, o evento teve como tema \"Comunidade em Rede, Conexões que Iluminam o Futuro\".",
       "link": "https://sbrc.sbc.org.br/2026"
     }
   ],
