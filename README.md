@@ -88,7 +88,7 @@ O *script* então:
 3. enquadra o resultado no lugar de `$conteudo` em [`modelo.html`](src/modelo.html);
 4. grava a página pronta em [`site/noticias.html`](site/noticias.html).
 
-### O que acontece com a pasta `site/`:
+O que acontece com a pasta `site/`:
 
 - Os arquivos `.html` são sobrescritos a cada execução do *script* e **não devem ser editados manualmente**.
 - Arquivos `.html` sem arquivos correspondentes na pasta `src/paginas/` são apagados.
@@ -144,7 +144,7 @@ Insira o novo objeto no início da lista `noticias`, logo após o `[`. Por exemp
 },
 ```
 
-Use o formato `yyyy-MM-dd` para o atributo `data`; ele será automaticamente convertido para o formato de dia, mês e ano em português. 
+Use o formato `yyyy-MM-dd` para o atributo `data`; ele será automaticamente convertido para o formato de dia, mês e ano em português.
 
 A página inicial mostra automaticamente as três notícias mais recentes, enquanto a página Notícias mostra todas.
 
@@ -180,26 +180,26 @@ Cada arquivo recebe automaticamente um ícone do [*Bootstrap Icons*](https://ico
 
 ### Para atualizar a Coordenação
 
-Para atualizar apenas o Comitê Gestor atual, edite `comite` em `gestao_atual` no arquivo [`conteudo.json`](src/conteudo.json):
+Para atualizar a Coordenação atual, edite `gestao_atual` no arquivo [`conteudo.json`](src/conteudo.json):
 
 ```json
 "gestao_atual": {
-    "periodo": "2025–2027",
-    "coordenacao": "Coordenador",
-    "lattes": "http://lattes.cnpq.br/00000000000000000",
-    "instituicao": "Universidade do Brasil",
-    "comite": [
-      {
-        "nome": "Membro 1",
-        "lattes": "http://lattes.cnpq.br/00000000000000000",
-        "instituicao": "Universidade do Brasil"
-      },
-      {
-        "nome": "Membro 2",
-        "lattes": "http://lattes.cnpq.br/00000000000000000",
-        "instituicao": "Universidade do Brasil"
-      }
-    ]
+  "periodo": "2025–2027",
+  "coordenacao": "Coordenador",
+  "lattes": "http://lattes.cnpq.br/00000000000000000",
+  "instituicao": "Universidade do Brasil",
+  "comite": [
+    {
+      "nome": "Membro 1",
+      "lattes": "http://lattes.cnpq.br/00000000000000000",
+      "instituicao": "Universidade do Brasil"
+    },
+    {
+      "nome": "Membro 2",
+      "lattes": "http://lattes.cnpq.br/00000000000000000",
+      "instituicao": "Universidade do Brasil"
+    }
+  ]
 }
 ```
 
@@ -308,7 +308,7 @@ As cores estão definidas no início do arquivo [style.css](`site/assets/style.c
 
 ## Publicação no GitHub Pages
 
-A versão de homologação do site da CE-RESD está publicada no GitHub Pages. O arquivo [`.github/workflows/publish.yml`](.github/workflows/publish.yml) publica automaticamente o diretório `site/` do repositório sempre que houver alterações na *branch* `main`.
+A versão de homologação do site da CE-RESD está publicada no GitHub Pages para fins de testes e validação. O arquivo [`.github/workflows/publish.yml`](.github/workflows/publish.yml) publica automaticamente o diretório `site/` do repositório sempre que houver alterações na *branch* `main`.
 
 Para atualizar o site, edite os arquivos na pasta `src/` e confirme as alterações com um *commit* na *branch* `main`. A publicação é automática: o *workflow* executa `python3 gerar-paginas.py` antes de publicar. Assim, não é necessário enviar ou atualizar manualmente o conteúdo da pasta `site/` para publicar no GitHub Pages. Se a execução mostrar um `X` vermelho em **Actions**, abra-a para ler o erro. A versão publicada anteriormente continua disponível.
 
@@ -316,7 +316,7 @@ Para atualizar o site, edite os arquivos na pasta `src/` e confirme as alteraç�
 
 Recomenda-se fortemente hospedar o site da CE-RESD em um servidor da SBC, como para as demais Comissões Especiais. Para publicar o conteúdo do site no servidor, basta enviar todos os arquivos da pasta `site/` para o diretório de publicação do servidor Web correspondente.
 
-**Atenção:** A versão de homologação foi configurada para evitar indexação durante testes; no arquivo [`modelo.html`](src/modelo.html), a *tag* `<meta>` no cabeçalho (`<head>`) está da seguinte forma:
+**Atenção:** A versão de homologação foi configurada para evitar indexação durante testes. Por isso, no arquivo [`modelo.html`](src/modelo.html), a *tag* `<meta>` no cabeçalho (`<head>`) está da seguinte forma:
 
 ```html
 <meta name="robots" content="noindex">
