@@ -124,9 +124,7 @@
       "titulo": "Identidade Visual",
       "descricao": "Logomarca e Manual de Identidade Visual da CE-RESD",
       "arquivos": [
-        { "nome": "Logomarca da CE-RESD - versão colorida (PNG)", "endereco": "assets/logo-completa.png" },
-        { "nome": "Logomarca da CE-RESD - versão colorida (PDF)", "endereco": "assets/logo-completa.pdf" },
-        { "nome": "Logomarca da CE-RESD - versão branca (PNG)", "endereco": "assets/logo-branca.png" }
+        { "nome": "Arquivos de marca da CE-RESD", "endereco": "arquivos/ceresd-marca.zip" }
       ]
     }
   ],
