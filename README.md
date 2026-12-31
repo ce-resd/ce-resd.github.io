@@ -301,8 +301,8 @@ Para excluir uma página:
 
 | Cor | Código | Uso |
 | :-- | :----- | :-- |
-| Azul profundo | `#003B8E` | Títulos, faixas e rodapé |
-| Ciano tecnológico | `#00B4D8` | Detalhes; não usar em texto sobre branco |
+| Azul profundo | `#00337F` | Títulos, faixas e rodapé |
+| Ciano tecnológico | `#00A3C9` | Detalhes; não usar em texto sobre branco |
 | Cinza grafite | `#4A4A4A` | Texto |
 
 As cores estão definidas no início do arquivo [style.css](`site/assets/style.css`). Siga estritamente as instruções do Manual de Identidade Visual da CE-RESD.
@@ -315,7 +315,7 @@ Para atualizar o site, edite os arquivos na pasta `src/` e confirme as alteraç�
 
 ## Publicação da versão oficial no site da SBC
 
-Recomenda-se fortemente hospedar o site da CE-RESD em um servidor da SBC, como para as demais Comissões Especiais. Para publicar o conteúdo do site no servidor, basta enviar todos os arquivos da pasta `site/` para o respectivo diretório de publicação do servidor Web.
+Recomenda-se fortemente hospedar o site da CE-RESD em um servidor da SBC, como para as demais Comissões Especiais. Para publicar o conteúdo do site no servidor, basta enviar todos os arquivos da pasta `site/` para o diretório de publicação do servidor Web correspondente.
 
 **Atenção:** A versão de homologação foi configurada para evitar indexação durante testes; no arquivo [`modelo.html`](src/modelo.html), a *tag* `<meta>` no cabeçalho (`<head>`) está da seguinte forma:
 
@@ -323,4 +323,4 @@ Recomenda-se fortemente hospedar o site da CE-RESD em um servidor da SBC, como p
 <meta name="robots" content="noindex">
 ```
 
-Remova essa linha antes da publicação definitiva no servidor da SBC.
+Remova essa linha antes de publicar o site definitivamente no servidor da SBC.
