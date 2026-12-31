@@ -91,8 +91,27 @@
     {
       "id": "atas",
       "titulo": "Atas de Reuniões",
-      "descricao": "Registros das reuniões ordinárias da CE-RESD, geralmente realizadas em conjunto com as do LARC",
-      "arquivos": []
+      "descricao": "Registros das reuniões da CE-RESD, geralmente realizadas em conjunto com o LARC",
+      "arquivos": [
+        { "nome": "66ª Reunião do LARC (22/05/2025, Natal, Rio Grande do Norte)", "endereco": "http://www.larc.org.br/index.php/reunioes/138-2025-08-17-23-16-17" },
+        { "nome": "65ª Reunião do LARC (23/05/2024, Niterói, Rio de Janeiro)", "endereco": "http://www.larc.org.br/index.php/reunioes/136-2025-08-17-23-16-17" },
+        { "nome": "64ª Reunião do LARC (25/05/2023, Brasília, Distrito Federal)", "endereco": "http://www.larc.org.br/index.php/reunioes/134-2023-08-17-23-16-17" },
+        { "nome": "63ª Reunião do LARC (26/05/2022, virtual)", "endereco": "http://www.larc.org.br/index.php/reunioes/133-2022-10-27-23-16-17" },
+        { "nome": "62ª Reunião do LARC (19/08/2021, virtual)", "endereco": "http://www.larc.org.br/index.php/reunioes/132-2022-10-27-22-53-17" },
+        { "nome": "60ª Reunião do LARC (10/12/2020, virtual)", "endereco": "http://www.larc.org.br/index.php/reunioes/127-2021-09-12-14-35-00" },
+        { "nome": "59ª Reunião do LARC (09/05/2019, Gramado, Rio Grande do Sul)", "endereco": "http://www.larc.org.br/index.php/reunioes/122-2020-03-11-12-37-57" },
+        { "nome": "58ª Reunião do LARC (09/05/2018, Campos do Jordão, São Paulo)", "endereco": "http://www.larc.org.br/index.php/reunioes/118-2019-05-03-22-30-48" },
+        { "nome": "57ª Reunião do LARC (18/05/2017, Belém, Pará)", "endereco": "http://www.larc.org.br/index.php/reunioes/117-2017-10-25-18-12-32" },
+        { "nome": "56ª Reunião do LARC (02/06/2016, Salvador, Bahia)", "endereco": "http://www.larc.org.br/index.php/reunioes/112-2017-06-12-15-20-42" },
+        { "nome": "55ª Reunião do LARC (21/05/2015, Vitória, Espírito Santo)", "endereco": "http://www.larc.org.br/index.php/reunioes/111-2016-05-20-13-52-28" },
+        { "nome": "53ª Reunião do LARC (08/05/2014, Florianópolis, Santa Catarina)", "endereco": "http://www.larc.org.br/index.php/reunioes/108-2014-11-14-14-09-52" },
+        { "nome": "52ª Reunião do LARC (09/05/2013, Brasília, Distrito Federal)", "endereco": "http://www.larc.org.br/index.php/reunioes/106-reuniao-52-brasilia" },
+        { "nome": "51ª Reunião do LARC (03/05/2012, Ouro Preto, Minas Gerais)", "endereco": "http://www.larc.org.br/index.php/reunioes/104-reuniao-51-ouro-preto-mg-03052012" },
+        { "nome": "50ª Reunião do LARC (02/06/2011, Campo Grande, Mato Grosso do Sul)", "endereco": "http://www.larc.org.br/index.php/reunioes/102-reuniao-50" },
+        { "nome": "49ª Reunião do LARC (27/05/2010, Gramado, Rio Grande do Sul)", "endereco": "http://www.larc.org.br/index.php/reunioes/101-reuniao-49" },
+        { "nome": "48ª Reunião do LARC (28/05/2009, Recife, Pernambuco)", "endereco": "http://www.larc.org.br/index.php/reunioes/50-reuniao-48" },
+        { "nome": "47ª Reunião do LARC (29/05/2008, Rio de Janeiro)", "endereco": "http://www.larc.org.br/index.php/reunioes/57-reuniao-47" }
+      ]
     },
     {
       "id": "manual-sbrc",
@@ -105,18 +124,9 @@
       "titulo": "Identidade Visual",
       "descricao": "Logomarca e Manual de Identidade Visual da CE-RESD",
       "arquivos": [
-        {
-          "nome": "Logomarca da CE-RESD - versão colorida (PNG)",
-          "endereco": "assets/logo-completa.png"
-        },
-        {
-          "nome": "Logomarca da CE-RESD - versão colorida (PDF)",
-          "endereco": "assets/logo-completa.pdf"
-        },
-        {
-          "nome": "Logomarca da CE-RESD - versão branca (PNG)",
-          "endereco": "assets/logo-branca.png"
-        }
+        { "nome": "Logomarca da CE-RESD - versão colorida (PNG)", "endereco": "assets/logo-completa.png" },
+        { "nome": "Logomarca da CE-RESD - versão colorida (PDF)", "endereco": "assets/logo-completa.pdf" },
+        { "nome": "Logomarca da CE-RESD - versão branca (PNG)", "endereco": "assets/logo-branca.png" }
       ]
     }
   ],
@@ -127,24 +137,24 @@
     "instituicao": "Universidade Federal do Rio Grande do Norte (UFRN)",
     "comite": [
       {
-          "nome": "Atslands Rego da Rocha",
-          "lattes": "http://lattes.cnpq.br/3272159643458627",
-          "instituicao": "Universidade Federal do Ceará (UFC)"
+        "nome": "Atslands Rego da Rocha",
+        "lattes": "http://lattes.cnpq.br/3272159643458627",
+        "instituicao": "Universidade Federal do Ceará (UFC)"
       },
       {
-          "nome": "Célio Vinicius Neves de Albuquerque",
-          "lattes": "http://lattes.cnpq.br/4641684220602580",
-          "instituicao": "Universidade Federal Fluminense (UFF)"
+        "nome": "Célio Vinicius Neves de Albuquerque",
+        "lattes": "http://lattes.cnpq.br/4641684220602580",
+        "instituicao": "Universidade Federal Fluminense (UFF)"
       },
       {
-          "nome": "Flávia Coimbra Delicato",
-          "lattes": "http://lattes.cnpq.br/5386282151810710",
-          "instituicao": "Universidade Federal Fluminense (UFF)"
+        "nome": "Flávia Coimbra Delicato",
+        "lattes": "http://lattes.cnpq.br/5386282151810710",
+        "instituicao": "Universidade Federal Fluminense (UFF)"
       },
       {
-          "nome": "Magnos Martinello",
-          "lattes": "http://lattes.cnpq.br/7471111924336519",
-          "instituicao": "Universidade Federal do Espírito Santo (UFES)"
+        "nome": "Magnos Martinello",
+        "lattes": "http://lattes.cnpq.br/7471111924336519",
+        "instituicao": "Universidade Federal do Espírito Santo (UFES)"
       }
     ]
   },

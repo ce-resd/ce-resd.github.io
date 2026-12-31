@@ -157,9 +157,12 @@ tipos_de_arquivo = {
 
 
 def icone_arquivo(endereco):
-    """Ícone (Bootstrap Icons) que indica o tipo do arquivo, pela extensão."""
-    extensao = Path(urlsplit(endereco).path).suffix[1:].lower()
-    tipo_icone = tipos_de_arquivo.get(extensao, "file-earmark")
+    """Ícone (Bootstrap Icons) que indica o tipo do arquivo, pela extensão,
+    ou que se trata de um link para uma página externa."""
+    partes = urlsplit(endereco)
+    extensao = Path(partes.path).suffix[1:].lower()
+    padrao = "link-45deg" if partes.scheme in ("http", "https") else "file-earmark"
+    tipo_icone = tipos_de_arquivo.get(extensao, padrao)
     svg = (root / "site/assets/icones" / f"{tipo_icone}.svg").read_text(encoding="utf-8")
     return f'<span class="icone-arquivo" aria-hidden="true">{svg.strip()}</span>'
 
