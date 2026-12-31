@@ -76,9 +76,23 @@ h1, h2, h3 {
   line-height: 1.25;
 }
 
-h1 { font-size: clamp(1.6rem, 4.5vw, 2.6rem); }
-h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin-bottom: 30px; }
-h3 { font-size: 1.1rem; }
+h1 { font-size: clamp(1.92rem, 5.4vw, 3.12rem); }
+h2 { font-size: clamp(1.56rem, 3.6vw, 2.04rem); margin-bottom: 36px; }
+h3 { font-size: 1.32rem; }
+
+/** h1 {
+  font-size: clamp(1.76rem, 4.95vw, 2.86rem);
+}
+
+h2 {
+  font-size: clamp(1.43rem, 3.3vw, 1.87rem);
+  margin-bottom: 33px;
+}
+
+h3 {
+  font-size: 1.21rem;
+}
+  *
 
 a {
   color: var(--azul);
