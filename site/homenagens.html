@@ -6,9 +6,10 @@
   <title>Homenagens | CE-RESD / SBC</title>
   <meta name="description" content="Prêmio Destaque SBRC Prof. Otto Carlos Muniz Bandeira Duarte.">
   <link rel="icon" href="assets/icone.png">
-  <link rel="stylesheet" href="assets/estilo.css">
+  <link rel="stylesheet" href="assets/style.css">
   <script src="assets/menu.js" defer></script>
   <script src="assets/documentos.js" defer></script>
+  <script src="assets/rede.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -27,20 +28,21 @@
           <li>
             <button type="button" aria-expanded="false" aria-controls="submenu-2">Eventos</button>
             <ul id="submenu-2" class="submenu">
-              <li><a href="eventos.html">Todos os eventos</a></li>
               <li><a href="sbrc.html">SBRC</a></li>
+              <li><a href="errc.html">ERRC</a></li>
             </ul>
           </li>
           <li>
             <button type="button" aria-expanded="false" aria-controls="submenu-3">Documentos</button>
             <ul id="submenu-3" class="submenu">
               <li><a href="documentos.html#regimento">Regimento</a></li>
-              <li><a href="documentos.html#atas">Atas</a></li>
+              <li><a href="documentos.html#atas">Atas de Reuniões</a></li>
               <li><a href="documentos.html#manual-sbrc">Manual de Organização do SBRC</a></li>
               <li><a href="documentos.html#identidade">Identidade Visual</a></li>
             </ul>
           </li>
           <li class="ativo"><a href="homenagens.html" aria-current="page">Homenagens</a></li>
+          <li><a href="#">Memorial SBRC</a></li>
           <li><a href="coordenacao.html">Coordenação</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
@@ -53,46 +55,120 @@
     <div class="faixa">
       <div class="container">
         <h1>Homenagens</h1>
-        <p>Pessoas que marcaram a comunidade.</p>
       </div>
     </div>
 
     <section>
       <div class="container">
         <h2>Prêmio Destaque SBRC Prof. Otto Carlos Muniz Bandeira Duarte</h2>
-        <p>Criado em 2012, nos 30 anos do SBRC, o prêmio reconhece trajetórias marcadas por
-           contribuições científicas, engajamento no SBRC ou serviços prestados à comunidade
-           brasileira de redes e sistemas distribuídos. Recebeu o nome atual em 2022.</p>
+        <p>Criado em 2012, nos 30 anos do SBRC, o Prêmio Destaque SBRC homenageia 
+          pessoas da comunidade científica brasileira nas áreas de redes de computadores 
+          e sistemas distribuídos cujas trajetórias foram marcadas por contribuições 
+          científicas, engajamento no SBRC ou serviços prestados à comunidade. Em 2022, 
+          o prêmio destaque passou a se chamar <em>Prêmio Destaque SBRC Prof. Otto 
+          Carlos Muniz Bandeira Duarte</em>.</p>
+        <p>A pessoa agraciada com o Prêmio é escolhida por uma Comissão de Seleção 
+          composta por aqueles que foram com o mesmo prêmio nas cinco últimas edições. 
+          A entrega do prêmio é feita durante a cerimônia de abertura da edição atual 
+          do SBRC.</p>
+        <br/>
 
         <!-- A lista e as fotos são editadas em src/conteudo.json -->
         <ol class="linha-do-tempo" reversed>
       <li>
         <h3>2026</h3>
         <ul class="pessoas">
-          <li class="pessoa"><span class="foto" aria-hidden="true">EM</span><span><strong>Edmundo Roberto Mauro Madeira</strong><small>Unicamp</small></span></li>
+          <li class="pessoa"><span class="foto" aria-hidden="true">EM</span><span><strong><a href="http://lattes.cnpq.br/1870389730408675" title="Currículo Lattes">Edmundo Roberto Mauro Madeira</a></strong><small>Universidade Estadual de Campinas (Unicamp)</small></span></li>
         </ul>
       </li>
       <li>
         <h3>2025</h3>
         <ul class="pessoas">
-          <li class="pessoa"><span class="foto" aria-hidden="true">ED</span><span><strong>Elias Procópio Duarte Jr.</strong><small>UFPR</small></span></li>
+          <li class="pessoa"><img class="foto" src="fotos/elias-duarte.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/5464351563900900" title="Currículo Lattes">Elias Procópio Duarte Júnior</a></strong><small>Universidade Federal do Paraná (UFPR)</small></span></li>
         </ul>
       </li>
       <li>
         <h3>2024</h3>
         <ul class="pessoas">
-          <li class="pessoa"><span class="foto" aria-hidden="true">AA</span><span><strong>Antônio Abelém</strong><small>UFPA</small></span></li>
+          <li class="pessoa"><img class="foto" src="fotos/antonio-abelem.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/5376253015721742" title="Currículo Lattes">Antonio Jorge Gomes Abelém</a></strong><small>Universidade Federal do Pará (UFPA)</small></span></li>
         </ul>
       </li>
       <li>
         <h3>2023</h3>
         <ul class="pessoas">
-          <li class="pessoa"><span class="foto" aria-hidden="true">JR</span><span><strong>Juergen Rochol</strong><small>in memoriam</small></span></li>
-          <li class="pessoa"><span class="foto" aria-hidden="true">RA</span><span><strong>Rossana Maria de Castro Andrade</strong></span></li>
+          <li class="pessoa"><img class="foto" src="fotos/juergen-rochol.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/0296622203426132" title="Currículo Lattes">Juergen Rochol (in memoriam)</a></strong><small>Universidade Federal do Rio Grande do Sul (UFRGS)</small></span></li>
+          <li class="pessoa"><img class="foto" src="fotos/rossana-andrade.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/9576713124661835" title="Currículo Lattes">Rossana Maria de Castro Andrade</a></strong><small>Universidade Federal do Ceará (UFC)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2022</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><span class="foto" aria-hidden="true">OD</span><span><strong><a href="http://lattes.cnpq.br/1426401706315442" title="Currículo Lattes">Otto Carlos Muniz Bandeira Duarte (in memoriam)</a></strong><small>Universidade Federal do Rio de Janeiro (UFRJ)</small></span></li>
+          <li class="pessoa"><img class="foto" src="fotos/thais-batista.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/5521922960404236" title="Currículo Lattes">Thais Vasconcelos Batista</a></strong><small>Universidade Federal do Rio Grande do Norte (UFRN)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2021</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/artur-ziviani.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/0472856771871140" title="Currículo Lattes">Artur Ziviani (in memoriam)</a></strong><small>Laboratório Nacional de Computação Científica (LNCC)</small></span></li>
+          <li class="pessoa"><img class="foto" src="fotos/luci-pirmez.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/3763390337091127" title="Currículo Lattes">Luci Pirmez</a></strong><small>Universidade Federal do Rio de Janeiro (UFRJ)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2020</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/lisandro-granville.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/8501956419094089" title="Currículo Lattes">Lisandro Zambenedetti Granville</a></strong><small>Universidade Federal do Rio Grande do Sul (UFRGS)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2019</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/michael-stanton.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/1198809977746222" title="Currículo Lattes">Michael Anthony Stanton</a></strong><small>Rede Nacional de Ensino e Pesquisa (RNP)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2018</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><span class="foto" aria-hidden="true">AL</span><span><strong><a href="http://lattes.cnpq.br/8886634592087842" title="Currículo Lattes">Antônio Alfredo Ferreira Loureiro</a></strong><small>Universidade Federal de Minas Gerais (UFMG)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2017</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/jean-marie-farines.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/4953705856223870" title="Currículo Lattes">Jean Marie Alexandre Farines</a></strong><small>Universidade Federal de Santa Catarina (UFSC)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2016</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/nelson-fonseca.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/9612704468357790" title="Currículo Lattes">Nelson Luis Saldanha da Fonseca</a></strong><small>Universidade Estadual de Campinas (Unicamp)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2015</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/jose-marcos-nogueira.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/7955837132687218" title="Currículo Lattes">José Marcos Silva Nogueira</a></strong><small>Universidade Federal de Minas Gerais (UFMG)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2014</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/jose-suruagy-monteiro.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/2887736963561252" title="Currículo Lattes">José Augusto Suruagy Monteiro</a></strong><small>Universidade Federal de Pernambuco (UFPE/CESAR)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2013</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/liane-tarouco.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/0878410768350416" title="Currículo Lattes">Liane Margarida Rockenbach Tarouco (in memoriam)</a></strong><small>Universidade Federal do Rio Grande do Sul (UFRGS)</small></span></li>
+        </ul>
+      </li>
+      <li>
+        <h3>2012</h3>
+        <ul class="pessoas">
+          <li class="pessoa"><img class="foto" src="fotos/edmundo-souza-e-silva.jpg" alt="" width="72" height="72" loading="lazy"><span><strong><a href="http://lattes.cnpq.br/9358511568098561" title="Currículo Lattes">Edmundo Albuquerque de Souza e Silva</a></strong><small>Universidade Federal do Rio de Janeiro (UFRJ)</small></span></li>
         </ul>
       </li>
     </ol>
-        <p>A relação das edições anteriores será publicada em breve.</p>
       </div>
     </section>
   </main>
@@ -100,10 +176,14 @@
   <!-- Rodapé -->
   <footer class="rodape">
     <div class="container">
-      <img src="assets/logo-branca.png" width="944" height="853" loading="lazy"
-           alt="CE-RESD, Comissão Especial de Redes de Computadores e Sistemas Distribuídos, Sociedade Brasileira de Computação">
+      <div class="rodape-logotipos">
+        <img src="assets/logo-branca.png" width="944" height="853" loading="lazy"
+             alt="CE-RESD, Comissão Especial de Redes de Computadores e Sistemas Distribuídos">
+        <img src="assets/logo-sbc_branca.png" width="3540" height="5318" loading="lazy"
+             alt="Sociedade Brasileira de Computação">
+      </div>
       <ul>
-        <li><a href="https://www.sbc.org.br">Portal da SBC</a></li>
+        <li><a href="https://www.sbc.org.br">SBC</a></li>
         <li><a href="https://sol.sbc.org.br/index.php/sbrc/index">Anais do SBRC (SOL)</a></li>
         <li><a href="http://www.larc.org.br">LARC</a></li>
         <li><a href="contato.html">Contato</a></li>

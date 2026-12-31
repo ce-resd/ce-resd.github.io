@@ -217,13 +217,14 @@ Insira uma nova entrada no início da lista `homenageados`:
   "pessoas": [
     {
       "nome": "Nome da pessoa",
+      "lattes": "http://lattes.cnpq.br/0000000000000000",
       "detalhe": "Instituição"
     }
   ]
 }
 ```
 
-Use `detalhe` vazio (`""`) quando não houver instituição ou outra informação adicional.
+Use `detalhe` vazio (`""`) quando não houver instituição ou outra informação adicional. O campo `lattes` é opcional: quando informado, o nome vira um link para o Currículo Lattes.
 
 ### Adicionar uma foto
 

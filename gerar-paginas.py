@@ -191,7 +191,7 @@ def iniciais(nome):
     ignoradas = {"da", "das", "de", "do", "dos", "e", "jr.", "júnior",
                  "filho", "filha", "neto", "neta"}
     partes = [
-        parte for parte in nome.split()
+        parte for parte in nome.split("(")[0].split()  # ignora "(in memoriam)"
         if parte and parte.casefold() not in ignoradas
     ]
     if not partes:
@@ -199,8 +199,11 @@ def iniciais(nome):
     return partes[0][0].upper() + (partes[-1][0].upper() if len(partes) > 1 else "")
 
 
-def montar_pessoa(nome, detalhe=""):
-    """Coloca foto (ou iniciais, se não houver foto) ao lado do nome."""
+def montar_pessoa(nome, detalhe="", lattes=""):
+    """
+    Coloca foto (ou iniciais, se não houver foto) ao lado do nome.
+    Se houver endereço do Currículo Lattes, o nome vira um link.
+    """
     foto = conteudo["fotos"].get(nome)
     if foto and not (root / "site" / foto).is_file():
         print(f"Aviso: foto não encontrada para {nome}: site/{foto}")
@@ -213,12 +216,15 @@ def montar_pessoa(nome, detalhe=""):
         imagem = f'<span class="foto" aria-hidden="true">{iniciais(nome)}</span>'
 
     extra = f"<small>{texto(detalhe)}</small>" if detalhe else ""
-    return f'<li class="pessoa">{imagem}<span><strong>{texto(nome)}</strong>{extra}</span></li>'
+    rotulo = texto(nome)
+    if lattes:
+        rotulo = f'<a href="{atributo(lattes)}" title="Currículo Lattes">{rotulo}</a>'
+    return f'<li class="pessoa">{imagem}<span><strong>{rotulo}</strong>{extra}</span></li>'
 
 
 def montar_pessoas(pessoas):
-    """Recebe uma lista de pares (nome, detalhe)."""
-    linhas = [montar_pessoa(nome, detalhe) for nome, detalhe in pessoas]
+    """Recebe uma lista de tuplas (nome, detalhe) ou (nome, detalhe, lattes)."""
+    linhas = [montar_pessoa(*pessoa) for pessoa in pessoas]
     return envolver('<ul class="pessoas">', linhas, "</ul>")
 
 
@@ -259,7 +265,8 @@ def montar_homenagens():
     """Monta uma lista de anos com as pessoas homenageadas em cada ano."""
     anos = []
     for edicao in conteudo["homenageados"]:
-        pessoas = [(pessoa["nome"], pessoa["detalhe"]) for pessoa in edicao["pessoas"]]
+        pessoas = [(pessoa["nome"], pessoa["detalhe"], pessoa.get("lattes", ""))
+                   for pessoa in edicao["pessoas"]]
         anos.append(envolver(
             "<li>",
             [f'<h3>{texto(edicao["ano"])}</h3>', montar_pessoas(pessoas)],
