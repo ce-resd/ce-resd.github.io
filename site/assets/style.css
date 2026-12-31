@@ -517,6 +517,10 @@ span.foto {
   border-bottom: 2px solid var(--ciano);
 }
 
+.funcao + .pessoas {
+  margin-top: 1.25rem;
+}
+
 /* Blocos que abrem e fecham (documentos e gestões anteriores) */
 details {
   margin-bottom: .75rem;

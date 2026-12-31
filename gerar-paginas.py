@@ -228,27 +228,29 @@ def montar_pessoas(pessoas):
     return envolver('<ul class="pessoas">', linhas, "</ul>")
 
 
-def montar_equipe(gestao):
+def montar_equipe(gestao, aviso_sem_comite=False):
     """Monta um bloco com a Coordenação e o Comitê Gestor de uma gestão."""
-    coordenacao = montar_pessoas([(gestao["coordenacao"], gestao.get("instituicao", ""))])
+    coordenacao = montar_pessoas([(gestao["coordenacao"], gestao.get("instituicao", ""),
+                                   gestao.get("lattes", ""))])
+    bloco = ['<h3 class="funcao">Coordenação</h3>', coordenacao]
 
     if gestao["comite"]:
-        comite = montar_pessoas([(nome, "") for nome in gestao["comite"]])
-    else:
+        comite = montar_pessoas([(membro["nome"], membro.get("instituicao", ""),
+                                  membro.get("lattes", ""))
+                                 for membro in gestao["comite"]])
+    elif aviso_sem_comite:
         comite = "<p>A composição será publicada em breve.</p>"
+    else:
+        return bloco
 
-    return [
-        '<h3 class="funcao">Coordenação</h3>',
-        coordenacao,
-        '<h3 class="funcao">Comitê gestor</h3>',
-        comite,
-    ]
+    return bloco + ['<h3 class="funcao">Comitê Gestor</h3>', comite]
 
 
 def montar_gestao_atual():
     """Monta um bloco com a Coordenação e o Comitê Gestor da gestão atual."""
     titulo = f'<h2>Gestão {texto(conteudo["gestao_atual"]["periodo"])}</h2>'
-    return "\n".join([titulo] + montar_equipe(conteudo["gestao_atual"]))
+    return "\n".join([titulo] + montar_equipe(conteudo["gestao_atual"],
+                                              aviso_sem_comite=True))
 
 
 def montar_gestoes_anteriores():

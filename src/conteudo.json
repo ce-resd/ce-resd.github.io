@@ -122,50 +122,284 @@
   ],
   "gestao_atual": {
     "periodo": "2025–2027",
-    "coordenacao": "Everton Cavalcante",
-    "instituicao": "UFRN",
-    "comite": []
+    "coordenacao": "Everton Ranielly de Sousa Cavalcante",
+    "lattes": "http://lattes.cnpq.br/5065548216266121",
+    "instituicao": "Universidade Federal do Rio Grande do Norte (UFRN)",
+    "comite": [
+      {
+          "nome": "Atslands Rego da Rocha",
+          "lattes": "http://lattes.cnpq.br/3272159643458627",
+          "instituicao": "Universidade Federal do Ceará (UFC)"
+      },
+      {
+          "nome": "Célio Vinicius Neves de Albuquerque",
+          "lattes": "http://lattes.cnpq.br/4641684220602580",
+          "instituicao": "Universidade Federal Fluminense (UFF)"
+      },
+      {
+          "nome": "Flávia Coimbra Delicato",
+          "lattes": "http://lattes.cnpq.br/5386282151810710",
+          "instituicao": "Universidade Federal Fluminense (UFF)"
+      },
+      {
+          "nome": "Magnos Martinello",
+          "lattes": "http://lattes.cnpq.br/7471111924336519",
+          "instituicao": "Universidade Federal do Espírito Santo (UFES)"
+      }
+    ]
   },
   "gestoes_anteriores": [
     {
       "periodo": "2023–2025",
       "coordenacao": "Rossana Maria de Castro Andrade",
+      "lattes": "http://lattes.cnpq.br/9576713124661835",
+      "instituicao": "Universidade Federal do Ceará (UFC)",
       "comite": [
-        "Carlos Alberto Kamienski",
-        "Eduardo Coelho Cerqueira",
-        "Leandro Aparecido Villas",
-        "Flávia Coimbra Delicato"
+        {
+          "nome": "Carlos Alberto Kamienski",
+          "lattes": "http://lattes.cnpq.br/8133514145411759",
+          "instituicao": "Universidade Federal do ABC (UFABC)"
+        },
+        {
+          "nome": "Eduardo Coelho Cerqueira",
+          "lattes": "http://lattes.cnpq.br/1028151705135221",
+          "instituicao": "Universidade Federal do Pará (UFPA)"
+        },
+        {
+          "nome": "Leandro Aparecido Villas",
+          "lattes": "http://lattes.cnpq.br/9830590737740134",
+          "instituicao": "Universidade Estadual de Campinas (Unicamp)"
+        },
+        {
+          "nome": "Flávia Coimbra Delicato",
+          "lattes": "http://lattes.cnpq.br/5386282151810710",
+          "instituicao": "Universidade Federal Fluminense (UFF)"
+        }
       ]
     },
     {
       "periodo": "2021–2023",
       "coordenacao": "Miguel Elias Mitre Campista",
+      "lattes": "http://lattes.cnpq.br/4256483085616956",
+      "instituicao": "Universidade Federal do Rio de Janeiro (UFRJ)",
       "comite": [
-        "Alberto Egon Schaeffer Filho",
-        "Anelise Munaretto",
-        "Fábio Luciano Verdi",
-        "Marcelo Gonçalves Rubinstein"
+        {
+          "nome": "Alberto Egon Schaeffer Filho",
+          "lattes": "http://lattes.cnpq.br/6637449134450426",
+          "instituicao": "Universidade Federal do Rio Grande do Sul (UFRGS)"
+        },
+        {
+          "nome": "Anelise Munaretto Fonseca",
+          "lattes": "http://lattes.cnpq.br/4992303457891284",
+          "instituicao": "Universidade Tecnológica Federal do Paraná (UTFPR)"
+        },
+        {
+          "nome": "Fábio Luciano Verdi",
+          "lattes": "http://lattes.cnpq.br/9143186843657940",
+          "instituicao": "Universidade Federal de São Carlos (UFSCar)"
+        },
+        {
+          "nome": "Marcelo Gonçalves Rubinstein",
+          "lattes": "http://lattes.cnpq.br/2787725227134746",
+          "instituicao": "Universidade do Estado do Rio de Janeiro (UERJ)"
+        }
       ]
     },
     {
       "periodo": "2019–2021",
       "coordenacao": "Alberto Egon Schaeffer Filho",
+      "lattes": "http://lattes.cnpq.br/6637449134450426",
+      "instituicao": "Universidade Federal do Rio Grande do Sul (UFRGS)",
       "comite": [
-        "Antônio Abelém",
-        "Fabíola Greve",
-        "Luiz Fernando Bittencourt",
-        "Rossana Andrade"
+        {
+          "nome": "Antônio Jorge Gomes Abelém",
+          "lattes": "http://lattes.cnpq.br/5376253015721742",
+          "instituicao": "Universidade Federal do Pará (UFPA)"
+        },
+        {
+          "nome": "Fabíola Gonçalves Pereira Greve",
+          "lattes": "http://lattes.cnpq.br/0120615995402345",
+          "instituicao": "Universidade Federal da Bahia (UFBA)"
+        },
+        {
+          "nome": "Luiz Fernando Bittencourt",
+          "lattes": "http://lattes.cnpq.br/8269779905235226",
+          "instituicao": "Universidade Estadual de Campinas (Unicamp)"
+        },
+        {
+          "nome": "Rossana Maria de Castro Andrade",
+          "lattes": "http://lattes.cnpq.br/9576713124661835",
+          "instituicao": "Universidade Federal do Ceará (UFC)"
+        }
       ]
     },
     {
       "periodo": "2017–2019",
-      "coordenacao": "Fabíola Greve",
+      "coordenacao": "Fabíola Gonçalves Pereira Greve",
+      "lattes": "http://lattes.cnpq.br/0120615995402345",
+      "instituicao": "Universidade Federal da Bahia (UFBA)",
       "comite": [
-        "Antônio Loureiro",
-        "Marinho Barcellos",
-        "Edmundo Madeira",
-        "Michele Nogueira"
+        {
+          "nome": "Antonio Alfredo Ferreira Loureiro",
+          "lattes": "http://lattes.cnpq.br/8886634592087842",
+          "instituicao": "Universidade Federal de Minas Gerais (UFMG)"
+        },
+        {
+          "nome": "Marinho Barcellos",
+          "lattes": "http://lattes.cnpq.br/6514932268674740",
+          "instituicao": "Universidade Federal do Rio Grande do Sul (UFRGS)"
+        },
+        {
+          "nome": "Edmundo Roberto Mauro Madeira",
+          "lattes": "http://lattes.cnpq.br/1870389730408675",
+          "instituicao": "Universidade Estadual de Campinas (Unicamp)"
+        },
+        {
+          "nome": "Michele Nogueira Lima",
+          "lattes": "http://lattes.cnpq.br/7862253799240671",
+          "instituicao": "Universidade Federal de Minas Gerais (UFMG)"
+        }
       ]
+    },
+    {
+      "periodo": "2015–2017",
+      "coordenacao": "Jussara Marques de Almeida Gonçalves",
+      "lattes": "http://lattes.cnpq.br/3286329883412205",
+      "instituicao": "Universidade Federal de Minas Gerais (UFMG)",
+      "comite": [
+        {
+          "nome": "Frank Augusto Siqueira",
+          "lattes": "http://lattes.cnpq.br/6246567808516505",
+          "instituicao": "Universidade Federal de Santa Catarina (UFSC)"
+        },
+        {
+          "nome": "Moisés Renato Nunes Ribeiro",
+          "lattes": "http://lattes.cnpq.br/1005553714687743",
+          "instituicao": "Universidade Federal do Espírito Santo (UFES)"
+        }
+      ]
+    },
+    {
+      "periodo": "2013–2015",
+      "coordenacao": "Dorgival Olavo Guedes Neto",
+      "lattes": "http://lattes.cnpq.br/3551809247862378",
+      "instituicao": "Universidade Federal de Minas Gerais (UFMG)",
+      "comite": [
+        {
+          "nome": "José Augusto Suruagy Monteiro",
+          "lattes": "http://lattes.cnpq.br/2887736963561252",
+          "instituicao": "Universidade Federal de Pernambuco (UFPE)"
+        },
+        {
+          "nome": "José Ferreira de Rezende",
+          "lattes": "http://lattes.cnpq.br/8588117212005149",
+          "instituicao": "Universidade Federal do Rio de Janeiro (UFRJ)"
+        }
+      ]
+    },
+    {
+      "periodo": "2011–2013",
+      "coordenacao": "Ronaldo Alves Ferreira",
+      "lattes": "http://lattes.cnpq.br/8808884844055224",
+      "instituicao": "Universidade Federal de Mato Grosso do Sul (UFMS)",
+      "comite": [
+        {
+          "nome": "Bruno Richard Schulze",
+          "lattes": "http://lattes.cnpq.br/4448540530244733",
+          "instituicao": "Laboratório Nacional de Computação Científica (LNCC)"
+        },
+        {
+          "nome": "Luci Pirmez",
+          "lattes": "http://lattes.cnpq.br/3763390337091127",
+          "instituicao": "Universidade Federal do Rio de Janeiro (UFRJ)"
+        }
+      ]
+    },
+    {
+      "periodo": "2009–2011",
+      "coordenacao": "Carlos André Guimarães Ferraz",
+      "lattes": "http://lattes.cnpq.br/7716805104151473",
+      "instituicao": "Universidade Federal de Pernambuco (UFPE)",
+      "comite": [
+        {
+          "nome": "Francisco Vilar Brasileiro",
+          "lattes": "http://lattes.cnpq.br/5957855817378897",
+          "instituicao": "Universidade Federal de Campina Grande (UFCG)"
+        },
+        {
+          "nome": "Nelson Luis Saldanha da Fonseca",
+          "lattes": "http://lattes.cnpq.br/9612704468357790",
+          "instituicao": "Universidade Estadual de Campinas (Unicamp)"
+        }
+      ]
+    },
+    {
+      "periodo": "2007–2009",
+      "coordenacao": "Antônio Jorge Gomes Abelém",
+      "lattes": "http://lattes.cnpq.br/5376253015721742",
+      "instituicao": "Universidade Federal do Pará (UFPA)",
+      "comite": [
+        {
+          "nome": "Lisandro Zambenedetti Granville",
+          "lattes": "http://lattes.cnpq.br/8501956419094089",
+          "instituicao": "Universidade Federal do Rio Grande do Sul (UFRGS)"
+        },
+        {
+          "nome": "Joni da Silva Fraga",
+          "lattes": "http://lattes.cnpq.br/8679800047341353",
+          "instituicao": "Universidade Federal de Santa Catarina (UFSC)"
+        }
+      ]
+    },
+    {
+      "periodo": "2005–2007",
+      "coordenacao": "Lisandro Zambenedetti Granville",
+      "lattes": "http://lattes.cnpq.br/8501956419094089",
+      "instituicao": "Universidade Federal do Rio Grande do Sul (UFRGS)",
+      "comite": [
+        {
+          "nome": "José Augusto Suruagy Monteiro",
+          "lattes": "http://lattes.cnpq.br/2887736963561252",
+          "instituicao": "Universidade Salvador (UNIFACS)"
+        },
+        {
+          "nome": "José Marcos Silva Nogueira",
+          "lattes": "http://lattes.cnpq.br/7955837132687218",
+          "instituicao": "Universidade Federal de Minas Gerais (UFMG)"
+        }
+      ]
+    },
+    {
+      "periodo": "2003–2005",
+      "coordenacao": "Otto Carlos Muniz Bandeira Duarte",
+      "lattes": "http://lattes.cnpq.br/1426401706315442",
+      "instituicao": "Universidade Federal do Rio de Janeiro (UFRJ)",
+      "comite": [
+        {
+          "nome": "Luiz Fernando Gomes Soares",
+          "lattes": "http://lattes.cnpq.br/2126584242026703",
+          "instituicao": "Pontifícia Universidade Católica do Rio de Janeiro (PUC-Rio)"
+        },
+        {
+          "nome": "Raimundo José de Araújo Macêdo",
+          "lattes": "http://lattes.cnpq.br/9840346055970503",
+          "instituicao": "Universidade Federal da Bahia (UFBA)"
+        }
+      ]
+    },
+    {
+      "periodo": "2001–2003",
+      "coordenacao": "Julius Cesar Barreto Leite",
+      "lattes": "http://lattes.cnpq.br/4108398403192996",
+      "instituicao": "Universidade Federal Fluminense (UFF)",
+      "comite": []
+    },
+    {
+      "periodo": "1999–2001",
+      "coordenacao": "Raimundo José de Araújo Macêdo",
+      "lattes": "http://lattes.cnpq.br/9840346055970503",
+      "instituicao": "Universidade Federal da Bahia (UFBA)",
+      "comite": []
     }
   ],
   "homenageados": [
@@ -336,6 +570,32 @@
     }
   ],
   "fotos": {
+    "Everton Ranielly de Sousa Cavalcante": "fotos/everton-cavalcante.jpg",
+    "Atslands Rego da Rocha": "fotos/atslands-rocha.jpg",
+    "Célio Vinicius Neves de Albuquerque": "fotos/celio-albuquerque.jpg",
+    "Flávia Coimbra Delicato": "fotos/flavia-delicato.jpg",
+    "Magnos Martinello": "fotos/magnos-martinello.jpg",
+    "Carlos Alberto Kamienski": "fotos/carlos-kamienski.jpg",
+    "Eduardo Coelho Cerqueira": "fotos/eduardo-cerqueira.jpg",
+    "Leandro Aparecido Villas": "fotos/leandro-villas.jpg",
+    "Miguel Elias Mitre Campista": "fotos/miguel-campista.jpg",
+    "Alberto Egon Schaeffer Filho": "fotos/alberto-schaeffer.jpg",
+    "Anelise Munaretto Fonseca": "fotos/anelise-fonseca.jpg",
+    "Fábio Luciano Verdi": "fotos/fabio-verdi.jpg",
+    "Antônio Jorge Gomes Abelém": "fotos/antonio-abelem.jpg",
+    "Fabíola Gonçalves Pereira Greve": "fotos/fabiola-greve.jpg",
+    "Luiz Fernando Bittencourt": "fotos/luiz-bittencourt.jpg",
+    "Marinho Barcellos": "fotos/marinho-barcellos.jpg",
+    "Michele Nogueira Lima": "fotos/michele-lima.jpg",
+    "Jussara Marques de Almeida Gonçalves": "fotos/jussara-goncalves.jpg",
+    "Frank Augusto Siqueira": "fotos/frank-siqueira.jpg",
+    "Moisés Renato Nunes Ribeiro": "fotos/moises-ribeiro.jpg",
+    "Dorgival Olavo Guedes Neto": "fotos/dorgival-guedes.jpg",
+    "José Ferreira de Rezende": "fotos/jose-rezende.jpg",
+    "Bruno Richard Schulze": "fotos/bruno-schulze.jpg",
+    "Joni da Silva Fraga": "fotos/joni-fraga.jpg",
+    "Raimundo José de Araújo Macêdo": "fotos/raimundo-macedo.jpg",
+    "Julius Cesar Barreto Leite": "fotos/julius-leite.jpg",
     "Elias Procópio Duarte Júnior": "fotos/elias-duarte.jpg",
     "Antonio Jorge Gomes Abelém": "fotos/antonio-abelem.jpg",
     "Juergen Rochol (in memoriam)": "fotos/juergen-rochol.jpg",

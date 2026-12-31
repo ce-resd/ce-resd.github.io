@@ -192,13 +192,24 @@ Para atualizar apenas o comitê da gestão atual, edite `comite` em `gestao_atua
 "gestao_atual": {
   "periodo": "2025–2027",
   "coordenacao": "Everton Cavalcante",
-  "instituicao": "UFRN",
+  "lattes": "http://lattes.cnpq.br/0000000000000000",
+  "instituicao": "Universidade Federal do Rio Grande do Norte (UFRN)",
   "comite": [
-    "Nome do primeiro membro",
-    "Nome do segundo membro"
+    {
+      "nome": "Nome do primeiro membro",
+      "lattes": "http://lattes.cnpq.br/0000000000000000",
+      "instituicao": "Nome da universidade (SIGLA)"
+    },
+    {
+      "nome": "Nome do segundo membro",
+      "lattes": "http://lattes.cnpq.br/0000000000000000",
+      "instituicao": "Nome da universidade (SIGLA)"
+    }
   ]
 }
 ```
+
+O campo `lattes` é opcional: quando preenchido, o nome vira um link para o Currículo Lattes. Para a coordenação, ele fica ao lado de `coordenacao` e `instituicao`.
 
 Ao encerrar uma gestão:
 
