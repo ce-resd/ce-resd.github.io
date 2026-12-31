@@ -627,15 +627,27 @@ summary {
 }
 
 .rodape-logotipos {
+  --altura: 9.438rem;               /* igual para as duas marcas */
+  --x: calc(var(--altura) * .151);  /* X = altura do "C" de CERESD */
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--x);                    /* afastamento de cada lado */
 }
 
 .rodape-logotipos img {
   width: auto;
-  height: 9.438rem;
+  height: var(--altura);
+}
+
+.rodape-logotipos img + img { order: 2; }
+
+/* Separador vertical entre as marcas */
+.rodape-logotipos::after {
+  content: "";
+  order: 1;
+  width: 1px;
+  height: var(--altura);
+  background: #fff;
 }
 
 .rodape ul {
@@ -699,8 +711,9 @@ summary {
     justify-self: center; 
   }
   
-  .rodape-logotipos { 
-    justify-content: center; 
+  .rodape-logotipos {
+    --altura: 7.26rem;
+    justify-content: center;
   }
 
   .rodape-logotipos img {
