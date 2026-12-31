@@ -175,7 +175,7 @@ Cada arquivo recebe automaticamente um ícone do [*Bootstrap Icons*](https://ico
 
 - No arquivo [`src/paginas/index.html`](src/paginas/index.html), atualize o bloco "Destaque" com o destaque da edição atual.
 - Em [`src/paginas/sbrc.html`](src/paginas/sbrc.html), adicione uma nova linha `<tr>` no topo da tabela da edição atual com a edição (por exemplo, `45º SBRC`), a data (por exemplo, `17 a 21 de maio de 2027`), o local e o *link* para o site do evento.
-- Em [`src/paginas/sbrc.html`](src/paginas/sbrc.html), adicione uma nova linha `<tr>` no topo da tabela de edições anteriores com a última edição passada (por exemplo, `44º SBRC`), a data (por exemplo, `25 a 29 de maio de 2026`), o local e o *link* para o site do evento.
+- Em [`src/paginas/sbrc.html`](src/paginas/sbrc.html), adicione uma nova linha `<tr>` no topo da tabela de edições anteriores com a última edição passada (por exemplo, `44º SBRC`), a data (por exemplo, `25 a 29 de maio de 2026`), o local e os *links* para o site e para o volume dos anais.
 - Confirme todas as informações do evento antes de publicar.
 
 ### Para atualizar a Coordenação
