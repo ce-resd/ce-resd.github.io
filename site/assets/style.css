@@ -32,6 +32,14 @@
   src: url("fonts/montserrat-latin-600-normal.woff2") format("woff2");
 }
 
+/* Exo 2: usada somente nos títulos */
+@font-face {
+  font-family: "Exo 2";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/exo-2-latin-600-normal.woff2") format("woff2");
+}
+
 /* 2. Cores ----------------------------------------------------------------- */
 
 :root {
@@ -61,6 +69,7 @@ img, svg {
 }
 
 h1, h2, h3 {
+  font-family: "Exo 2", Montserrat, system-ui, sans-serif;
   margin: 0 0 .6em;
   color: var(--azul);
   font-weight: 600;
