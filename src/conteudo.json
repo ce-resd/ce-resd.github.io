@@ -49,7 +49,7 @@
       "rotulo": "Homenagens"
     },
     {
-      "pagina": "memorial.html",
+      "pagina": "#",
       "rotulo": "Memorial SBRC"
     },
     {
@@ -174,7 +174,8 @@
       "pessoas": [
         {
           "nome": "Edmundo Roberto Mauro Madeira",
-          "detalhe": "Unicamp"
+          "lattes": "http://lattes.cnpq.br/1870389730408675",
+          "detalhe": "Universidade Estadual de Campinas (Unicamp)"
         }
       ]
     },
@@ -182,8 +183,9 @@
       "ano": "2025",
       "pessoas": [
         {
-          "nome": "Elias Procópio Duarte Jr.",
-          "detalhe": "UFPR"
+          "nome": "Elias Procópio Duarte Júnior",
+          "lattes": "http://lattes.cnpq.br/5464351563900900",
+          "detalhe": "Universidade Federal do Paraná (UFPR)"
         }
       ]
     },
@@ -191,8 +193,9 @@
       "ano": "2024",
       "pessoas": [
         {
-          "nome": "Antônio Abelém",
-          "detalhe": "UFPA"
+          "nome": "Antonio Jorge Gomes Abelém",
+          "lattes": "http://lattes.cnpq.br/5376253015721742",
+          "detalhe": "Universidade Federal do Pará (UFPA)"
         }
       ]
     },
@@ -200,15 +203,153 @@
       "ano": "2023",
       "pessoas": [
         {
-          "nome": "Juergen Rochol",
-          "detalhe": "in memoriam"
+          "nome": "Juergen Rochol (in memoriam)",
+          "lattes": "http://lattes.cnpq.br/0296622203426132",
+          "detalhe": "Universidade Federal do Rio Grande do Sul (UFRGS)"
         },
         {
           "nome": "Rossana Maria de Castro Andrade",
-          "detalhe": ""
+          "lattes": "http://lattes.cnpq.br/9576713124661835",
+          "detalhe": "Universidade Federal do Ceará (UFC)"
+        }
+      ]
+    },
+    {
+      "ano": "2022",
+      "pessoas": [
+        {
+          "nome": "Otto Carlos Muniz Bandeira Duarte (in memoriam)",
+          "lattes": "http://lattes.cnpq.br/1426401706315442",
+          "detalhe": "Universidade Federal do Rio de Janeiro (UFRJ)"
+        },
+        {
+          "nome": "Thais Vasconcelos Batista",
+          "lattes": "http://lattes.cnpq.br/5521922960404236",
+          "detalhe": "Universidade Federal do Rio Grande do Norte (UFRN)"
+        }
+      ]
+    },
+    {
+      "ano": "2021",
+      "pessoas": [
+        {
+          "nome": "Artur Ziviani (in memoriam)",
+          "lattes": "http://lattes.cnpq.br/0472856771871140",
+          "detalhe": "Laboratório Nacional de Computação Científica (LNCC)"
+        },
+        {
+          "nome": "Luci Pirmez",
+          "lattes": "http://lattes.cnpq.br/3763390337091127",
+          "detalhe": "Universidade Federal do Rio de Janeiro (UFRJ)"
+        }
+      ]
+    },
+    {
+      "ano": "2020",
+      "pessoas": [
+        {
+          "nome": "Lisandro Zambenedetti Granville",
+          "lattes": "http://lattes.cnpq.br/8501956419094089",
+          "detalhe": "Universidade Federal do Rio Grande do Sul (UFRGS)"
+        }
+      ]
+    },
+    {
+      "ano": "2019",
+      "pessoas": [
+        {
+          "nome": "Michael Anthony Stanton",
+          "lattes": "http://lattes.cnpq.br/1198809977746222",
+          "detalhe": "Rede Nacional de Ensino e Pesquisa (RNP)"
+        }
+      ]
+    },
+    {
+      "ano": "2018",
+      "pessoas": [
+        {
+          "nome": "Antônio Alfredo Ferreira Loureiro",
+          "lattes": "http://lattes.cnpq.br/8886634592087842",
+          "detalhe": "Universidade Federal de Minas Gerais (UFMG)"
+        }
+      ]
+    },
+    {
+      "ano": "2017",
+      "pessoas": [
+        {
+          "nome": "Jean Marie Alexandre Farines",
+          "lattes": "http://lattes.cnpq.br/4953705856223870",
+          "detalhe": "Universidade Federal de Santa Catarina (UFSC)"
+        }
+      ]
+    },
+    {
+      "ano": "2016",
+      "pessoas": [
+        {
+          "nome": "Nelson Luis Saldanha da Fonseca",
+          "lattes": "http://lattes.cnpq.br/9612704468357790",
+          "detalhe": "Universidade Estadual de Campinas (Unicamp)"
+        }
+      ]
+    },
+    {
+      "ano": "2015",
+      "pessoas": [
+        {
+          "nome": "José Marcos Silva Nogueira",
+          "lattes": "http://lattes.cnpq.br/7955837132687218",
+          "detalhe": "Universidade Federal de Minas Gerais (UFMG)"
+        }
+      ]
+    },
+    {
+      "ano": "2014",
+      "pessoas": [
+        {
+          "nome": "José Augusto Suruagy Monteiro",
+          "lattes": "http://lattes.cnpq.br/2887736963561252",
+          "detalhe": "Universidade Federal de Pernambuco (UFPE/CESAR)"
+        }
+      ]
+    },
+    {
+      "ano": "2013",
+      "pessoas": [
+        {
+          "nome": "Liane Margarida Rockenbach Tarouco (in memoriam)",
+          "lattes": "http://lattes.cnpq.br/0878410768350416",
+          "detalhe": "Universidade Federal do Rio Grande do Sul (UFRGS)"
+        }
+      ]
+    },
+    {
+      "ano": "2012",
+      "pessoas": [
+        {
+          "nome": "Edmundo Albuquerque de Souza e Silva",
+          "lattes": "http://lattes.cnpq.br/9358511568098561",
+          "detalhe": "Universidade Federal do Rio de Janeiro (UFRJ)"
         }
       ]
     }
   ],
-  "fotos": {}
+  "fotos": {
+    "Elias Procópio Duarte Júnior": "fotos/elias-duarte.jpg",
+    "Antonio Jorge Gomes Abelém": "fotos/antonio-abelem.jpg",
+    "Juergen Rochol (in memoriam)": "fotos/juergen-rochol.jpg",
+    "Rossana Maria de Castro Andrade": "fotos/rossana-andrade.jpg",
+    "Thais Vasconcelos Batista": "fotos/thais-batista.jpg",
+    "Artur Ziviani (in memoriam)": "fotos/artur-ziviani.jpg",
+    "Luci Pirmez": "fotos/luci-pirmez.jpg",
+    "Lisandro Zambenedetti Granville": "fotos/lisandro-granville.jpg",
+    "Michael Anthony Stanton": "fotos/michael-stanton.jpg",
+    "Jean Marie Alexandre Farines": "fotos/jean-marie-farines.jpg",
+    "Nelson Luis Saldanha da Fonseca": "fotos/nelson-fonseca.jpg",
+    "José Marcos Silva Nogueira": "fotos/jose-marcos-nogueira.jpg",
+    "José Augusto Suruagy Monteiro": "fotos/jose-suruagy-monteiro.jpg",
+    "Liane Margarida Rockenbach Tarouco (in memoriam)": "fotos/liane-tarouco.jpg",
+    "Edmundo Albuquerque de Souza e Silva": "fotos/edmundo-souza-e-silva.jpg"
+  }
 }
